@@ -1,0 +1,331 @@
+/* The King's Ascent: el taller de juguetes. Madera oscura, luz ambar, luna azul, lacre, dorado apagado.
+   Sin librerias, sin cookies. Fuentes autohospedadas (OFL, ver assets/fonts/README.md). */
+@font-face{font-family:"Pixelify Sans";src:url(assets/fonts/pixelify-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(assets/fonts/silkscreen-700-C.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0043}
+@font-face{font-family:"IM Fell English";src:url(assets/fonts/im-fell-english-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  --s:1;                       /* escala entera del arte: 1 en movil/tablet, 2 desde 1280 px */
+  --bg:#120d0a;--bg2:#1b1410;--wood:#2a1d14;--wood2:#3b2a1c;
+  --fg:#f3e8cf;--muted:#cdbd9f;--oro:#d4b070;--oro-d:#8a6a35;--ambar:#ffb454;--luna:#8fb2e0;
+  --lacre:#b3302a;--lacre-d:#7a1d16;--lacre-dd:#4a0f0b;
+  --papel:#e6d4a6;--tinta:#2b1d12;--tinta-s:#5b4630;
+  --px:"Pixelify Sans","Courier New",monospace;--fell:"IM Fell English",Georgia,"Times New Roman",serif;
+  --body:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24'%3E%3Cpath d='M1.5 1.5v17l4.6-3.8 3.4 7.6 3-1.4-3.3-7.4H16z' fill='%23ffb454' stroke='%231b1410' stroke-width='1.6'/%3E%3C/svg%3E");
+  --cur-p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24'%3E%3Cpath d='M1.5 1.5v17l4.6-3.8 3.4 7.6 3-1.4-3.3-7.4H16z' fill='%23f3e8cf' stroke='%237a1d16' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+@media (min-width:1280px){:root{--s:2}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--fg);font:18px/1.65 var(--body);cursor:var(--cur) 2 2,auto;
+  background:radial-gradient(ellipse 80% 40% at 50% 0,rgba(255,170,70,.10),transparent 70%),
+  repeating-linear-gradient(90deg,#19110c 0 62px,#0f0a07 62px 64px),var(--bg);background-attachment:fixed,scroll,scroll}
+a,button,summary,select,label[for]{cursor:var(--cur-p) 2 2,pointer}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+.wrap.wide{max-width:72rem}
+h1,h2,h3{line-height:1.15;font-weight:400;margin:0}
+h1{font:700 clamp(2.1rem,8vw,3.1rem)/1.05 var(--px);color:#ffe2a8;text-shadow:0 3px 0 #5b2a12,0 0 22px rgba(255,170,70,.4);margin:1.4rem 0 .6rem}
+h2{font:400 clamp(1.75rem,5vw,2.3rem)/1.15 var(--fell);color:var(--oro);margin:2.5rem 0 .75rem;letter-spacing:.01em}
+h3{font:400 1.4rem/1.2 var(--fell);color:var(--fg);margin:1.5rem 0 .4rem}
+a{color:var(--oro);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--fg);color:var(--bg);padding:.5rem 1rem;z-index:100}
+.skip:focus{left:0}
+.eyebrow{font:700 1rem/1.2 var(--px);letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);margin:0 0 .4rem}
+.lead{font-size:1.25rem;color:var(--fg);max-width:36rem}
+.muted{color:var(--muted)}
+.small{font-size:1rem;color:var(--muted)}
+.hp{position:absolute;left:-999px}
+
+/* ---------- Cabecera y pie: listones de madera ---------- */
+header.site{position:relative;z-index:5;background:linear-gradient(#2a1d14,#1b1410);border-bottom:3px solid #0a0604;box-shadow:0 1px 0 #5a3d22,0 8px 24px rgba(255,150,50,.08)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem 1.25rem;padding-top:.45rem;padding-bottom:.45rem}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1.15rem/1 var(--px);color:var(--fg);text-decoration:none;margin-right:auto;padding:.4rem 0}
+.brand img{image-rendering:pixelated;width:32px;height:32px}
+.brand:hover{color:var(--ambar)}
+nav ul{display:flex;flex-wrap:wrap;gap:0 .3rem;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:.7rem .6rem;font:700 1rem/1.2 var(--px);color:var(--muted);text-decoration:none}
+nav a:hover,nav a[aria-current=page]{color:var(--fg);text-decoration:underline;text-decoration-color:var(--lacre);text-decoration-thickness:3px;text-underline-offset:7px}
+@media (min-width:900px){
+  nav a{border:11px solid transparent;border-width:11px 25px 11px 13px;padding:0;margin:0 -4px;line-height:20px}
+  nav a:hover,nav a[aria-current=page]{border-image:url(assets/scene/tag_0_hover.png) 11 25 11 13 fill/11px 25px 11px 13px stretch;image-rendering:pixelated;color:var(--tinta);text-decoration:none}
+}
+footer.site{position:relative;margin-top:5rem;padding:2rem 0 2.5rem;background:linear-gradient(#1b1410,#0b0705);border-top:4px solid #3b2a1c;box-shadow:0 -1px 0 #8a6a35;color:var(--muted);font-size:1rem}
+footer.site .wrap{display:flex;align-items:center;gap:1rem}
+footer.site p{margin:0}
+.mini-sello{flex:none;width:34px;height:34px;border-radius:52% 48% 55% 45%/48% 55% 45% 52%;background:radial-gradient(circle at 34% 28%,#e0564a,#b3302a 40%,#7d1812);box-shadow:0 3px 0 var(--lacre-dd),inset 0 2px 0 rgba(255,255,255,.2)}
+
+/* ---------- Portada: el Taller (escena del menu del juego, capas animadas) ---------- */
+.hero{position:relative;overflow:hidden;background:#0d0806}
+.stage{position:relative;width:calc(640px*var(--s));margin:0 auto;--k:var(--s)}
+@media (max-width:639px){.stage{margin:0 0 0 max(calc(100% - 640px),-250px)}.scene{height:300px!important}}
+@media (min-width:640px){.stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
+.scene{position:relative;width:calc(640px*var(--s));height:calc(360px*var(--s));overflow:hidden}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#0d0806);z-index:6;pointer-events:none}
+.g{position:absolute;inset:0}
+.g.near{z-index:5;pointer-events:none}
+.bg{position:absolute;left:0;top:0;width:calc(640px*var(--s));height:calc(360px*var(--s));image-rendering:pixelated;display:block}
+.part{position:absolute;left:calc(var(--x)*var(--s)*1px);top:calc(var(--y)*var(--s)*1px);width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px);
+  image-rendering:pixelated;transform-origin:calc(var(--ox)*var(--s)*1px) calc(var(--oy)*var(--s)*1px)}
+.glow{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none}
+.glow.lamp{left:calc(296px*var(--s));top:calc(4px*var(--s));width:calc(180px*var(--s));height:calc(180px*var(--s));
+  background:radial-gradient(circle,rgba(255,196,110,.6),rgba(255,150,60,.2) 36%,transparent 57%);transform-origin:calc(90px*var(--s)) calc(-4px*var(--s))}
+.glow.moon{left:calc(465px*var(--s));top:calc(-13px*var(--s));width:calc(80px*var(--s));height:calc(80px*var(--s));
+  background:radial-gradient(circle,rgba(200,222,255,.75),rgba(143,178,224,.2) 50%,transparent 70%);}
+.shaft{position:absolute;inset:0;mix-blend-mode:screen;clip-path:polygon(67% 33%,91% 33%,84% 84%,36% 88%);
+  background:linear-gradient(200deg,rgba(143,178,224,.9),transparent 80%);opacity:.12}
+@keyframes flicker{0%,100%{opacity:1}18%{opacity:.78}19.5%{opacity:1}21%{opacity:.66}23%{opacity:1}61%{opacity:.85}63%{opacity:1}}
+.vig{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 52% 45%,transparent 55%,rgba(8,5,3,.55))}
+.hero-copy{position:relative;z-index:7;max-width:34rem;margin:-.4rem auto 0;padding:0 1rem 1rem}
+.titulo span{display:block}
+.hero-copy .lead{font-size:1.15rem;margin:.6rem 0 1.2rem}
+@media (min-width:1280px){
+  .hero-copy{position:absolute;left:max(1rem,calc(50% - 36rem + 1rem));top:40px;width:340px;margin:0;padding:1.1rem 1.3rem 1.3rem;
+    background:linear-gradient(90deg,rgba(14,9,6,.9),rgba(14,9,6,.72) 85%,rgba(14,9,6,.3));border-left:4px solid var(--lacre);box-shadow:0 0 40px rgba(0,0,0,.5)}
+  .hero-copy h1{font-size:3.2rem;margin-top:.2rem}
+  .hero-copy .lead{font-size:1.05rem;line-height:1.5}
+}
+.g-hero_alt .scene::before{content:"";position:absolute;inset:0;z-index:3;background:var(--g-hero_alt) center/cover}
+.g-hero_alt .part,.g-hero_alt .pc,.g-hero_alt .glow,.g-hero_alt .shaft,.g-hero_alt .bg{display:none}
+
+/* ---------- Sprites reales (hojas del juego, idle/move con steps) ---------- */
+.pc{--W:calc(var(--fw)*var(--k)*1px);--H:calc(var(--fh)*var(--k)*1px);position:absolute;width:var(--W);height:var(--H);
+  left:calc(var(--fx)*var(--s)*1px - var(--ax)*var(--k)*1px);top:calc(var(--fy)*var(--s)*1px - var(--ay)*var(--k)*1px);
+  background-repeat:no-repeat;background-size:calc(var(--n)*var(--W)) var(--H);image-rendering:pixelated;
+  --anim:sp calc(var(--n)/var(--fps)*1s) steps(var(--n)) infinite}
+@keyframes sp{to{background-position-x:calc(var(--n)*var(--W)*-1)}}
+.pc.flip{transform:scaleX(-1)}
+/* Quietas (frame 0 del idle); el idle se reproduce en bucle al pasar el raton, al enfocar con teclado o al tocar (.play, fx.js) */
+.pc.play,.pc:focus-visible,.piezas li:focus-within .pc{animation:var(--anim)}
+@media (hover:hover){.pc:hover,.piezas li:hover .pc{animation:var(--anim)}}
+/* portada: pieza enfocable; area comoda = su caja de sprite ampliada */
+.hero .pc{cursor:pointer;outline:0}
+.hero .pc{pointer-events:none}
+.hero .pc::before{content:"";position:absolute;inset:14% 26% 8% 26%;pointer-events:auto}
+.hero .pc:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+.piezas li:focus-visible{outline:2px solid var(--ambar);outline-offset:4px}
+.pc.static{position:relative;left:auto;top:auto}
+
+/* ---------- Secciones de la portada ---------- */
+.seccion{max-width:72rem;margin:3.5rem auto;padding:0 1rem}
+.seccion h2{margin-top:.3rem}
+/* Panel: superficie comun (marco de madera como el mapa) sobre la que se apoyan etiquetas, piezas y mapa */
+.panel{position:relative;padding:1.5rem 1rem 1.4rem;border:6px solid var(--wood2);outline:2px solid var(--oro-d);box-shadow:0 14px 28px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.45);
+  background:linear-gradient(rgba(10,6,4,.35),rgba(10,6,4,.55)),repeating-linear-gradient(90deg,#2a1d14 0 62px,#22170f 62px 64px)}
+.etiquetas{display:grid;gap:1.2rem 1.5rem;grid-template-columns:1fr;list-style:none;margin:0;padding-top:1.2rem;padding-bottom:1.2rem}
+@media (min-width:44rem){.etiquetas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tagcard{color:var(--tinta);border:solid transparent;border-width:22px 50px 22px 26px;border-image:url(assets/scene/tag_0_normal.png) 11 25 11 13 fill/22px 50px 22px 26px stretch;image-rendering:pixelated;padding:.1rem .2rem;filter:drop-shadow(0 6px 4px rgba(0,0,0,.55))}
+.tagcard h3{font:700 1.15rem/1.2 var(--px);color:var(--lacre-d);margin:0 0 .3rem}
+.tagcard p{margin:0;font-size:1.05rem;line-height:1.4}
+.seccion.feat{margin:2.5rem auto}
+.piezas{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem .25rem;grid-template-columns:repeat(2,minmax(0,1fr));--k:2}
+@media (min-width:34rem){.piezas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:62rem){.piezas{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.piezas li{text-align:center;display:grid;grid-template-rows:160px 28px auto auto;justify-items:center;align-content:start;position:relative}
+.piezas .pc{position:relative;left:auto;top:auto;grid-row:1;align-self:end;margin-bottom:calc(-14px - (var(--fh) - var(--ay))*2px);z-index:1}
+.peana{width:min(112px,92%);height:28px;border-radius:50%;background:radial-gradient(ellipse,#6a4a2a 0,#3b2a1c 60%,#1b1410 62%);box-shadow:0 5px 0 #0f0a07,0 0 18px rgba(255,170,70,.18);margin-bottom:.4rem}
+.piezas b{font:700 1.1rem/1.2 var(--px);color:var(--fg)}
+.piezas li span:last-child{font-size:1rem;color:var(--muted);line-height:1.35;max-width:9rem}
+.divisor{max-width:72rem;margin:3rem auto;padding:0 1rem;height:20px;position:relative;text-align:center;color:var(--oro-d)}
+.divisor::before{content:"";position:absolute;left:1rem;right:1rem;top:9px;height:2px;background:linear-gradient(90deg,transparent,var(--oro-d) 20%,var(--oro-d) 80%,transparent)}
+.divisor::after{content:"\265F";position:relative;font-size:1.6rem;line-height:20px;background:var(--bg);padding:0 .8rem}
+.g-divisor .divisor{height:48px;background:var(--g-divisor) center/contain no-repeat}
+.g-divisor .divisor::before,.g-divisor .divisor::after{display:none}
+
+/* Zona 1: el Jardin (fondo del juego, carga diferida) */
+.zona.jardin{max-width:none;margin:4rem 0;padding:3.5rem max(1rem,calc(50% - 35rem));min-height:22rem;display:flex;align-items:center;justify-content:flex-start;
+  background:linear-gradient(#120d0a,rgba(18,13,10,.1) 25%,rgba(18,13,10,.1) 75%,#120d0a),linear-gradient(rgba(6,14,6,.35),rgba(6,14,6,.35)),var(--g-seccion_jardin,url(assets/scene/jardin.webp)) center/cover;
+  background-color:#0f1a0e;image-rendering:pixelated}
+.js .lazybg:not(.seen){background-image:none}
+.zona-in{max-width:30rem;background:rgba(10,16,9,.82);border:2px solid var(--oro-d);border-left:6px solid var(--lacre);padding:1.4rem 1.5rem;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.zona-in h2{margin-top:0}
+.zona-in p:last-child{margin-bottom:0}
+
+/* Mapa de progreso */
+.mapa-panel{margin:1.5rem 0 1rem;padding:1.6rem .5rem 1.2rem;border:6px solid var(--wood2);outline:2px solid var(--oro-d);box-shadow:0 14px 28px rgba(0,0,0,.55);
+  background:linear-gradient(rgba(10,6,4,.3),rgba(10,6,4,.5)),var(--g-seccion_mapa,url(assets/map/suelo_jardin.webp)) center/cover;background-color:#243a1c;image-rendering:pixelated}
+.ruta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem .5rem;counter-reset:n}
+@media (min-width:44rem){.ruta{grid-template-columns:repeat(4,1fr)}}
+.ruta li{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;gap:.2rem}
+.ruta img{image-rendering:pixelated;width:104px;height:104px;margin-bottom:-6px}
+.ruta .doing img{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 4px rgba(255,180,84,.5))}50%{filter:drop-shadow(0 0 16px rgba(255,180,84,.95))}}
+.ruta b,.ruta .nm,.ruta .badge{background:rgba(14,9,6,.88);padding:.1rem .55rem}
+.ruta b{font:700 1rem/1.3 var(--px);color:var(--ambar)}
+.ruta .nm{font-size:1rem;line-height:1.3;color:var(--fg);max-width:11rem}
+@media (min-width:44rem){.ruta li:not(:last-child)::after{content:"";position:absolute;top:50px;left:calc(50% + 62px);width:calc(100% - 124px);border-top:5px dotted rgba(243,232,207,.7)}}
+.badge{display:inline-block;font:700 1rem/1.3 var(--px);border:1px solid currentColor;margin-left:.5rem;vertical-align:middle;color:var(--muted)}
+.ruta .badge{margin:.15rem 0 0}
+.done .badge{color:var(--oro)}
+.doing .badge{background:var(--lacre);color:#fff;border-color:var(--lacre)}
+
+/* ---------- Papel del Archivo (hojas, cartas, notas) ---------- */
+.papel{color:var(--tinta);background-color:var(--papel);background-image:var(--g-textura_papel,var(--tex)),linear-gradient(135deg,rgba(255,250,225,.5),transparent 40%,rgba(120,80,30,.18));
+  box-shadow:0 0 0 1px rgba(0,0,0,.3),0 20px 34px rgba(0,0,0,.55),inset 0 0 70px rgba(120,80,30,.4)}
+.papel h1,.papel h2,.papel h3{color:var(--lacre-d);text-shadow:none}
+.papel h1{font-size:clamp(2rem,7vw,2.8rem)}
+.papel a{color:var(--lacre-d)}.papel a:hover{color:#000}
+.papel label{color:var(--tinta)}
+.papel .small,.papel .muted{color:var(--tinta-s)}
+.papel .eyebrow{color:var(--lacre-d)}
+.hoja{position:relative;padding:1.6rem 1.25rem 1.8rem}
+.archivo{margin:4rem auto 1rem;padding:0 1rem;max-width:46rem;background:var(--g-seccion_archivo,none) center/cover}
+.archivo.wide{max-width:72rem}
+.archivo h2{margin-top:0}
+.archivo .lead{color:var(--tinta)}
+@media (min-width:56rem){
+  .archivo .hoja{padding:2.4rem 3rem 2.6rem}
+  .archivo.wide .hoja{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;align-items:center}
+  .archivo.wide .hoja>.tag-form{grid-column:2;grid-row:1/4;padding-right:3rem}
+  .archivo.wide .hoja>h2{margin-bottom:.6rem}
+}
+.prose.papel{max-width:46rem;margin:1.6rem auto 0;padding:1.6rem 1rem 2rem 2.5rem;
+  background-image:linear-gradient(90deg,transparent 1.7rem,rgba(163,40,31,.5) 1.7rem,rgba(163,40,31,.5) calc(1.7rem + 2px),transparent calc(1.7rem + 2px)),var(--g-textura_papel,var(--tex)),linear-gradient(135deg,rgba(255,250,225,.5),transparent 40%,rgba(120,80,30,.18))}
+@media (min-width:44rem){.prose.papel{padding:2.4rem 2.6rem 2.8rem 4.4rem;background-position:0 0}}
+@media (min-width:44rem){.prose.papel{background-image:linear-gradient(90deg,transparent 3.2rem,rgba(163,40,31,.5) 3.2rem,rgba(163,40,31,.5) calc(3.2rem + 2px),transparent calc(3.2rem + 2px)),var(--g-textura_papel,var(--tex)),linear-gradient(135deg,rgba(255,250,225,.5),transparent 40%,rgba(120,80,30,.18))}}
+.prose h2{font-size:1.7rem;margin-top:2rem}
+.prose p,.prose li{max-width:40rem}
+.prose .nota-linea{margin-top:0}
+.prose code,.prose pre{background:rgba(43,29,18,.1);color:var(--tinta)}
+.prose pre{border:1px solid rgba(43,29,18,.25)}
+.prose th{color:var(--lacre-d);background:rgba(43,29,18,.08)}
+.prose th,.prose td{border-color:rgba(43,29,18,.35)}
+
+/* ---------- Formulario: etiqueta de papel + sello de lacre ---------- */
+.sr,.tag-form label.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tag-form label{display:block;margin-bottom:.5rem;font:700 1rem/1.3 var(--px);letter-spacing:.04em}
+.tag{position:relative;display:flex;align-items:center;max-width:30rem;border:solid transparent;border-width:22px 56px 22px 26px;
+  border-image:url(assets/scene/tag_0_normal.png) 11 25 11 13 fill/22px 56px 22px 26px stretch;image-rendering:pixelated;filter:drop-shadow(0 8px 6px rgba(0,0,0,.5));margin-bottom:.9rem}
+.tag:focus-within{border-image-source:url(assets/scene/tag_0_hover.png)}
+.tag-form input[type=email]{flex:1;min-width:0;width:100%;height:38px;font:18px/1 var(--body);color:var(--tinta);background:transparent;border:0;border-radius:0;padding:0 .2rem;margin:0}
+.tag-form input[type=email]::placeholder{color:#6a5338;opacity:1}
+.tag-form input[type=email]:focus-visible{outline:3px solid var(--lacre-d);outline-offset:2px}
+.tag-form label{color:var(--fg)}
+.papel .tag-form label{color:var(--tinta)}
+.sello{position:absolute;right:-48px;bottom:-14px;width:68px;height:68px;padding:0;border:0;color:#fbebd0;font:700 1rem/1 var(--px);letter-spacing:.03em;
+  border-radius:52% 48% 55% 45%/48% 55% 45% 52%;background:radial-gradient(circle at 34% 28%,#e0564a,#b3302a 40%,#7d1812);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.22),0 3px 0 var(--lacre-dd),0 9px 14px rgba(0,0,0,.5);text-shadow:0 -1px 0 rgba(0,0,0,.5),0 1px 0 rgba(255,150,120,.3);
+  display:grid;place-items:center;transition:translate .12s,filter .12s}
+.sello::before{content:"";position:absolute;inset:7px;border-radius:inherit;border:2px dashed rgba(255,220,200,.3);pointer-events:none}
+.sello:hover{filter:brightness(1.12);translate:0 -2px;background:radial-gradient(circle at 34% 28%,#e0564a,#b3302a 40%,#7d1812)}
+.sello:active{translate:0 2px;filter:brightness(.92)}
+.sello:focus-visible{outline:3px solid var(--ambar);outline-offset:4px}
+.g-sello_lacre .sello,.g-sello_lacre .sello:hover{background:var(--g-sello_lacre) center/cover no-repeat;box-shadow:0 9px 14px rgba(0,0,0,.5)}
+.g-sello_lacre .mini-sello{background:var(--g-sello_lacre) center/cover}
+
+/* ---------- Controles generales ---------- */
+label{display:block;margin-bottom:.4rem}
+input[type=search],select{font:inherit;background:var(--bg2);color:var(--fg);border:2px solid var(--oro-d);padding:.6rem .8rem;min-height:2.75rem;border-radius:2px;width:100%}
+button,.btn{font:700 1rem/1.2 var(--px);letter-spacing:.03em;background:var(--lacre);color:#fff;border:2px solid var(--lacre-d);padding:.6rem 1.4rem;min-height:2.75rem;border-radius:3px;
+  box-shadow:0 3px 0 var(--lacre-dd);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+button:hover{background:#c63a33}
+button:active{translate:0 2px;box-shadow:0 1px 0 var(--lacre-dd)}
+
+/* ---------- Banner (recorte del Taller bajo la cabecera) ---------- */
+.banner{position:relative;height:calc(var(--bh)*var(--s)*1px);width:min(100%,calc(var(--bw)*var(--s)*1px));margin:0 auto;
+  background:url(assets/scene/taller.webp) calc(var(--bx)*var(--s)*-1px) calc(var(--by)*var(--s)*-1px)/calc(640px*var(--s)) auto no-repeat;image-rendering:pixelated;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 55%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 55%,transparent);mask-composite:intersect}
+.bn-lamp{position:absolute;inset:0;background:radial-gradient(circle at 70% 0,rgba(255,170,70,.28),transparent 60%);mix-blend-mode:screen}
+.banner+.wrap h1{margin-top:-.6rem}
+
+/* ---------- Roadmap ---------- */
+.sprints{list-style:none;padding:0;margin-top:2rem}
+.sprints>li{border-left:4px solid var(--wood2);padding:0 0 1.5rem 1.2rem;margin-left:.3rem}
+.sprints>li.done{border-color:var(--oro-d)}
+.sprints>li.doing{border-color:var(--lacre)}
+.sprints h2{margin:0 0 .3rem;font-size:1.5rem}
+.sprints ul{margin:.4rem 0;padding-left:1.2rem}
+
+/* ---------- Bestiario: fichas ---------- */
+.filters{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:1rem 0;padding:1rem;background:rgba(42,29,20,.7);border:2px solid var(--wood2);border-top:3px solid var(--oro-d)}
+.count{font:700 1rem var(--px)}
+.grid{list-style:none;padding:0;margin:1rem 0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.card{--rx:0deg;--ry:0deg;width:100%;height:100%;text-align:left;color:var(--tinta);background-color:var(--papel);background-image:var(--g-textura_papel,var(--tex));border:2px solid var(--oro-d);border-radius:3px;
+  padding:.8rem;display:block;font:400 1rem/1.3 var(--body);letter-spacing:0;text-shadow:none;position:relative;overflow:hidden;box-shadow:0 7px 0 #0a0604,0 14px 18px rgba(0,0,0,.45);
+  transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .18s ease-out,box-shadow .18s}
+.card:hover{background-color:#f0e0b4;color:var(--tinta);transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);box-shadow:0 11px 0 #0a0604,0 20px 22px rgba(0,0,0,.5)}
+.card::after{content:"";position:absolute;right:.7rem;bottom:.7rem;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9483c,#8e1f18);box-shadow:0 2px 0 var(--lacre-dd)}
+.card .art{position:relative;display:grid;place-items:end center;height:9.6rem;margin-bottom:.7rem;overflow:hidden;border:2px solid #3b2a1c;font-size:3.4rem;line-height:1;color:var(--ambar);padding-bottom:.9rem;
+  background:radial-gradient(ellipse 70% 60% at 50% 25%,rgba(255,170,70,.4),transparent 70%),linear-gradient(#26180f,#150e09);box-shadow:inset 0 0 22px rgba(0,0,0,.7)}
+.card .art::after{content:"";position:absolute;left:25%;right:25%;bottom:.55rem;height:.8rem;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(2px);z-index:0}
+.card .art img{position:relative;z-index:1;image-rendering:pixelated;max-height:100%;width:auto}
+.card .name{font:700 1.1rem/1.2 var(--px);color:#5a150f;display:block;padding-right:1.4rem}
+.card .meta{font-size:1rem;color:var(--tinta-s);display:block}
+.card .piece{position:relative;z-index:1;display:inline-block;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.card:hover .piece,.card:focus-visible .piece{transform:translate(1.6rem,-.8rem) rotate(8deg)}
+.card.secret{background-color:#b6a57e}
+.card.secret .name{color:#3a2a1a}
+.card.secret .art{color:#9fb3cf}
+.card.secret .art::before{content:"";position:absolute;inset:-25%;z-index:2;pointer-events:none;filter:blur(7px);
+  background:radial-gradient(circle at 25% 45%,rgba(190,208,235,.5),transparent 38%),radial-gradient(circle at 75% 60%,rgba(190,208,235,.42),transparent 42%),radial-gradient(circle at 50% 90%,rgba(190,208,235,.38),transparent 40%);animation:fog 9s ease-in-out infinite alternate}
+@keyframes fog{from{translate:-6% 2%}to{translate:7% -3%}}
+dialog{background-color:var(--papel);background-image:var(--g-textura_papel,var(--tex));color:var(--tinta);border:2px solid var(--oro-d);max-width:34rem;width:calc(100% - 2rem);padding:1.5rem;box-shadow:0 24px 50px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(8,5,3,.8)}
+dialog h2{margin-top:0;color:var(--lacre-d)}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem}
+dialog dt{color:var(--tinta-s);font-weight:700}
+dialog dd{margin:0}
+dialog .muted{color:var(--tinta-s)}
+
+/* ---------- Texto, tablas, devlog ---------- */
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{border:1px solid var(--wood2);padding:.5rem .7rem;text-align:left}
+th{color:var(--oro)}
+.tablewrap{overflow-x:auto}
+code{background:var(--bg2);padding:.1rem .35rem;font-size:.95em}
+pre{background:var(--bg2);padding:1rem;overflow-x:auto}
+.entries{list-style:none;padding:0;display:grid;gap:1.4rem;margin-top:1.5rem}
+.entries li.papel{padding:1.1rem 1.4rem 1.2rem}
+.entries h2{margin:0 0 .2rem;font-size:1.6rem}
+.entries p{margin:.3rem 0}
+.entries .fecha{font:700 1rem var(--px);color:var(--tinta-s)}
+.lost{text-align:center;padding:3rem 0 1rem;display:flex;flex-direction:column;align-items:center}
+.lost .token{image-rendering:pixelated}
+.lost .pc{--k:2;margin:-24px auto 0}
+.lost h1{margin:.6rem 0 0;font-size:4rem}
+
+/* ---------- Aparicion al hacer scroll ---------- */
+.js .reveal{opacity:0;translate:0 22px;transition:opacity .8s ease-out,translate .8s ease-out}
+.js .reveal.in{opacity:1;translate:none}
+/* Movimiento: animaciones normales en CSS; se apagan SOLO con la preferencia del sistema (sin JS). */
+/* Decision: las animaciones AMBIENTALES de la portada (lampara+halo, hiedra, rosas, llave, orejas; ver pieces.css) son decorativas, de baja amplitud
+   y suaves: corren SIEMPRE. Con reduced-motion se atenuan (--amp .5, ciclos x1.4 mas lentos) en vez de apagarse. Las piezas solo se mueven por hover/foco/toque
+   (accion del usuario), tambien en reduce. Lo demas (aparicion al scroll, transiciones, pulsos y niebla de las tarjetas) si se apaga en reduce. */
+:root{--amp:1;--slow:1}
+@media (prefers-reduced-motion:reduce){
+  :root{--amp:.5;--slow:1.4}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+  .ruta .doing img,.card.secret .art::before{animation:none!important}
+  .reveal{opacity:1!important;translate:none!important}
+}
+.filters .check{grid-column:1/-1;display:flex;gap:.6rem;align-items:center}
+.filters .check input{width:1.25rem;height:1.25rem;accent-color:var(--lacre,#a3281f)}
+
+/* ---------- Idioma: selector EN | ES, aviso y nombre original del bestiario ---------- */
+.langsw{display:flex;align-items:center;gap:.15rem;font:700 1rem/1 var(--px);color:var(--muted)}
+.langsw a{display:inline-block;padding:.75rem .5rem;color:var(--muted);text-decoration:none}
+.langsw a:hover{color:var(--fg);text-decoration:underline}
+.langsw a[aria-current]{color:var(--ambar)}
+header.site .wrap{position:relative}
+@media (max-width:899px){
+  .brand{order:1}.langsw{order:2}nav{order:3;flex-basis:100%}
+}
+.lang-hint{display:flex;align-items:center;justify-content:center;gap:0 .8rem;flex-wrap:wrap;padding:.15rem 1rem;background:#2a1d14;border-bottom:1px solid #5a3d22;font-size:1rem}
+.lang-hint[hidden]{display:none}
+.lang-hint a{color:var(--ambar)}
+.lang-hint button{background:none;border:0;color:var(--muted);font:700 1.4rem/1 var(--px);min-width:44px;min-height:40px;cursor:pointer}
+.eyebrow .sub{display:block;margin-top:.2rem;font-size:.9rem;letter-spacing:.06em;text-transform:none;opacity:.8}
+.card .orig,dialog .orig{display:block;font-size:1rem;color:var(--muted);font-style:italic}
+dialog .orig{color:#6a5338}
+.lang-hint{position:relative;padding:.5rem 3rem .5rem 1rem}
+.lang-hint button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.tag-form label{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:1.1rem;letter-spacing:0}
+
+/* paginas legales: boton-enlace y entradilla legibles sobre papel */
+.papel a.btn{display:inline-block;color:#fff;text-decoration:none}
+.papel a.btn:hover{background:#c63a33}
+.papel .lead{color:var(--tinta-s)}

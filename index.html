@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-root="" class="pg-index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The King&#x27;s Ascent</title>
+<meta name="description" content="A chess roguelike where the rules break and rewrite themselves.">
+<meta name="theme-color" content="#120d0a">
+
+<link rel="canonical" href="https://thekingsascent.com/index.html">
+<link rel="alternate" hreflang="en" href="https://thekingsascent.com/index.html">
+<link rel="alternate" hreflang="es" href="https://thekingsascent.com/es/index.html">
+<link rel="alternate" hreflang="x-default" href="https://thekingsascent.com/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The King's Ascent">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="The King&#x27;s Ascent">
+<meta property="og:description" content="A chess roguelike where the rules break and rewrite themselves.">
+<meta property="og:url" content="https://thekingsascent.com/index.html">
+<meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pieces.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lang-hint" id="lang-hint" lang="es" hidden><span>¿Prefieres leer en español?</span> <a href="es/index.html" hreflang="es" data-lang-switch>Ver en español</a><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+<header class="site"><div class="wrap wide">
+<a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32">The King's Ascent</a>
+<nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="bestiario.html">Bestiary</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="devlog.html">Devlog</a></li><li><a href="como-lo-construi.html">How it's built</a></li></ul></nav>
+<div class="langsw" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="es/index.html" lang="es" hreflang="es" data-lang-switch>ES</a></div>
+</div></header>
+<main id="main">
+
+<section class="hero" aria-label="The workshop: a chessboard under a swinging lamp, with the six pieces waiting">
+<div class="stage"><div class="scene">
+<div class="g far">
+<img class="bg" src="assets/scene/taller.webp" alt="" width="640" height="360" fetchpriority="high">
+<img class="part pt-cortina" src="assets/scene/cortina.png" alt="" width="105" height="129" style="--x:535;--y:0;--w:105;--h:129;--ox:65;--oy:0"><img class="part pt-hiedra" src="assets/scene/hiedra.png" alt="" width="66" height="174" style="--x:286;--y:0;--w:66;--h:174;--ox:14;--oy:0"><img class="part pt-lampara" src="assets/scene/lampara.png" alt="" width="116" height="114" style="--x:327;--y:0;--w:116;--h:114;--ox:59;--oy:0"><img class="part pt-llave" src="assets/scene/llave.png" alt="" width="17" height="24" style="--x:258;--y:36;--w:17;--h:24;--ox:1;--oy:12"><img class="part pt-oreja_izq" src="assets/scene/conejo_oreja_izq.png" alt="" width="46" height="32" style="--x:552;--y:126;--w:46;--h:32;--ox:34;--oy:20"><img class="part pt-oreja_der" src="assets/scene/conejo_oreja_der.png" alt="" width="22" height="47" style="--x:602;--y:143;--w:22;--h:47;--ox:8;--oy:3"><img class="part pt-rosas_izq" src="assets/scene/rosas_izq.png" alt="" width="46" height="75" style="--x:431;--y:56;--w:46;--h:75;--ox:23;--oy:75"><img class="part pt-rosas_med" src="assets/scene/rosas_med.png" alt="" width="35" height="53" style="--x:475;--y:78;--w:35;--h:53;--ox:17;--oy:53">
+<span class="pc pc-torre" role="img" aria-label="Rook" tabindex="0" title="Hover, focus or tap to see it move" style="--fx:300;--fy:214;z-index:214"></span><span class="pc pc-rey" role="img" aria-label="King" tabindex="0" title="Hover, focus or tap to see it move" style="--fx:381;--fy:212;z-index:212"></span><span class="pc pc-alfil flip" role="img" aria-label="Bishop" tabindex="0" title="Hover, focus or tap to see it move" style="--fx:464;--fy:219;z-index:219"></span><span class="pc pc-reina" role="img" aria-label="Queen" tabindex="0" title="Hover, focus or tap to see it move" style="--fx:349;--fy:239;z-index:239"></span><span class="pc pc-peon flip" role="img" aria-label="Pawn" tabindex="0" title="Hover, focus or tap to see it move" style="--fx:425;--fy:248;z-index:248"></span><span class="pc pc-caballo" role="img" aria-label="Knight" tabindex="0" title="Hover, focus or tap to see it move" style="--fx:285;--fy:273;z-index:273"></span>
+</div>
+<div class="g near" aria-hidden="true"><span class="shaft"></span><span class="glow lamp"></span><span class="glow moon"></span></div>
+<div class="vig" aria-hidden="true"></div>
+</div></div>
+<div class="hero-copy">
+<p class="eyebrow">Stork Entertainment presents</p>
+<h1 class="titulo"><span>The King&rsquo;s</span> <span>Ascent</span></h1>
+<p class="lead">A chess roguelike in an old mansion, where the rules turn against you.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-hero">Letters from the Archive, every two weeks</label>
+<div class="tag"><input id="email-hero" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Join the newsletter Letters from the Archive"><span>Join</span></button></div>
+<p class="small">Double opt-in. No spam. <a href="privacy.html">Privacy note</a>.</p>
+</form>
+</div>
+</section>
+<section class="seccion feat" aria-label="What the game is about"><ul class="etiquetas panel"><li class="tagcard"><h3>Rules that break</h3><p>Enemies bend the board itself.</p></li><li class="tagcard"><h3>Power from objects</h3><p>No levelling up, only what you carry.</p></li><li class="tagcard"><h3>A mansion to climb</h3><p>Bosses made of toys and furniture.</p></li></ul></section>
+<section class="seccion squad" aria-labelledby="sq">
+<h2 id="sq">Your six pieces</h2>
+<div class="panel"><ul class="piezas"><li tabindex="0" title="Hover, focus or tap to see it move"><span class="pc pc-rey" aria-hidden="true" title="Hover, focus or tap to see it move"></span><span class="peana"></span><b>King</b><span>One step, any way.</span></li><li tabindex="0" title="Hover, focus or tap to see it move"><span class="pc pc-reina" aria-hidden="true" title="Hover, focus or tap to see it move"></span><span class="peana"></span><b>Queen</b><span>Any distance, any line.</span></li><li tabindex="0" title="Hover, focus or tap to see it move"><span class="pc pc-torre" aria-hidden="true" title="Hover, focus or tap to see it move"></span><span class="peana"></span><b>Rook</b><span>Straight lines.</span></li><li tabindex="0" title="Hover, focus or tap to see it move"><span class="pc pc-alfil" aria-hidden="true" title="Hover, focus or tap to see it move"></span><span class="peana"></span><b>Bishop</b><span>Diagonals.</span></li><li tabindex="0" title="Hover, focus or tap to see it move"><span class="pc pc-caballo" aria-hidden="true" title="Hover, focus or tap to see it move"></span><span class="peana"></span><b>Knight</b><span>Jumps in an L.</span></li><li tabindex="0" title="Hover, focus or tap to see it move"><span class="pc pc-peon" aria-hidden="true" title="Hover, focus or tap to see it move"></span><span class="peana"></span><b>Pawn</b><span>Forward, one step.</span></li></ul></div>
+</section>
+<div class="divisor" role="separator"></div>
+<section class="seccion zona jardin lazybg reveal" aria-labelledby="zj">
+<div class="zona-in">
+<p class="eyebrow">Zone 1</p>
+<h2 id="zj">The Garden</h2>
+<p class="lead">Ants and moths among the roses, and three bosses at the end of the lawn.</p>
+<p><a href="bestiario.html">Meet them in the Bestiary</a>.</p>
+</div>
+</section>
+<div class="divisor" role="separator"></div>
+<section class="seccion zona mapa reveal" aria-labelledby="zm">
+<p class="eyebrow">Progress map</p>
+<h2 id="zm">Where we are</h2>
+<p class="lead">Zones 1 to 4 are playable and the first bosses are in. Balance and art are next, then a closed beta.</p>
+<div class="mapa-panel lazybg"><ol class="ruta"><li class="done"><img src="assets/map/combat_completed.png" alt="" width="104" height="104"><b>Sprint 1</b><span class="nm">The rules engine</span><span class="badge">Done</span></li><li class="done"><img src="assets/map/combat_completed.png" alt="" width="104" height="104"><b>Sprint 2</b><span class="nm">Playable game</span><span class="badge">Done</span></li><li class="doing"><img src="assets/map/origin_current.png" alt="" width="104" height="104"><b>Sprint 3</b><span class="nm">Content and balance</span><span class="badge">You are here</span></li><li class="todo"><img src="assets/map/boss_available.png" alt="" width="104" height="104"><b>Sprint 4</b><span class="nm">Beta and the Depths</span><span class="badge">Planned</span></li></ol></div>
+<p><a href="roadmap.html">See the full roadmap</a></p>
+</section>
+<section class="archivo wide lazybg reveal" aria-labelledby="nl-home">
+<div class="papel hoja">
+<p class="eyebrow">Letters from the Archive</p>
+<h2 id="nl-home">Get the Archive, every two weeks</h2>
+<p>Early access to the beta, a vote on the next boss, and one enemy file at a time.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-home">Letters from the Archive, every two weeks</label>
+<div class="tag"><input id="email-home" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Join the newsletter Letters from the Archive"><span>Join</span></button></div>
+<p class="small">Double opt-in. No spam. <a href="privacy.html">Privacy note</a>.</p>
+</form>
+</div>
+</section>
+
+
+</main>
+<footer class="site"><div class="wrap wide">
+<span class="mini-sello" aria-hidden="true"></span>
+<p>&copy; 2026 Stork Entertainment. <a href="privacy.html">Privacy</a> &middot; <a href="unsubscribe.html">Unsubscribe / Delete my data</a> &middot; No cookies, no third-party scripts.</p>
+</div></footer>
+<script src="fx.js" defer></script>
+<script src="lang.js" defer></script>
+</body>
+</html>

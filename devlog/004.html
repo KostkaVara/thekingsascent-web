@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-root="../" class="pg-devlog-004">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three bosses in a garden | The King&#x27;s Ascent</title>
+<meta name="description" content="The Rosebush hides behind its petals, the Garden Gnome charges, the Toad rusts the board. How each one forces a different plan.">
+<meta name="theme-color" content="#120d0a">
+
+<link rel="canonical" href="https://thekingsascent.com/devlog/004.html">
+<link rel="alternate" hreflang="en" href="https://thekingsascent.com/devlog/004.html">
+<link rel="alternate" hreflang="es" href="https://thekingsascent.com/es/devlog/004.html">
+<link rel="alternate" hreflang="x-default" href="https://thekingsascent.com/devlog/004.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The King's Ascent">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="Three bosses in a garden | The King&#x27;s Ascent">
+<meta property="og:description" content="The Rosebush hides behind its petals, the Garden Gnome charges, the Toad rusts the board. How each one forces a different plan.">
+<meta property="og:url" content="https://thekingsascent.com/devlog/004.html">
+<meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pieces.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lang-hint" id="lang-hint" lang="es" hidden><span>¿Prefieres leer en español?</span> <a href="../es/devlog/004.html" hreflang="es" data-lang-switch>Ver en español</a><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+<header class="site"><div class="wrap wide">
+<a class="brand" href="../index.html"><img src="../assets/logo.png" alt="" width="32" height="32">The King's Ascent</a>
+<nav aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../bestiario.html">Bestiary</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../devlog.html" aria-current="page">Devlog</a></li><li><a href="../como-lo-construi.html">How it's built</a></li></ul></nav>
+<div class="langsw" role="group" aria-label="Language"><a href="../devlog/004.html" lang="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="../es/devlog/004.html" lang="es" hreflang="es" data-lang-switch>ES</a></div>
+</div></header>
+<main id="main">
+<div class="banner" aria-hidden="true" style="--bx:400;--by:20;--bw:240;--bh:110"><span class="bn-lamp"></span></div>
+<div class="wrap">
+<article class="prose papel hoja"><p class="muted nota-linea"><a href="../devlog.html">&larr; Devlog</a> &middot; <time datetime="2026-12-30">2026-12-30</time></p><h1>Three bosses in a garden</h1>
+<h2>One boss, one question</h2>
+<p>Every boss asks the player a different question. If two bosses ask the same, one is redundant.</p>
+<h2>The Cursed Rosebush</h2>
+<p>A 2x2 boss with a single pool of 40 HP. It is invulnerable while it has petals, living shields that run away from you. Phase 1 has 3 or more petals, phase 2 has 1 or 2, phase 3 has none and the stem becomes vulnerable. <em>Question: can you chase something that doesn't want to be caught?</em></p>
+<h2>The Garden Gnome</h2>
+<p>Phase 1 is telegraphy: you see where it will hit. Phase 2 is the Frenzied Charge, a charge that does 4 damage and pushes. <em>Question: can you leave the line in time?</em> The first test bot lost all 381 fights against it. A better bot won 48%.</p>
+<h2>The Iron Toad</h2>
+<p>It leaves rust on the board. A rusted square makes a piece lose all its AP when it arrives or starts its turn there, for 3 turns, until the Toad dies. <em>Question: where can you afford to stand?</em></p>
+<h2>A rule I enforce for visuals</h2>
+<p>A decal on the board exists only if it changes your decision. A square mark has to say what it does, how much it costs and how long it lasts. No decoration for decoration's sake.</p>
+<h2>Unlocked</h2>
+<p>The three boss cards of the Garden.</p>
+<h2>Next</h2>
+<p>Devlog 005: how the work is built with an AI assistant and 1,271 tests.</p></article>
+</div>
+<section class="archivo lazybg reveal" aria-labelledby="nl-foot">
+<div class="papel hoja">
+<p class="eyebrow">Letters from the Archive</p>
+<h2 id="nl-foot">Get the Archive, every two weeks</h2>
+<p>Early access to the beta, a vote on the next boss, and one enemy file at a time.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-foot">Letters from the Archive, every two weeks</label>
+<div class="tag"><input id="email-foot" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Join the newsletter Letters from the Archive"><span>Join</span></button></div>
+<p class="small">Double opt-in. No spam. <a href="../privacy.html">Privacy note</a>.</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap wide">
+<span class="mini-sello" aria-hidden="true"></span>
+<p>&copy; 2026 Stork Entertainment. <a href="../privacy.html">Privacy</a> &middot; <a href="../unsubscribe.html">Unsubscribe / Delete my data</a> &middot; No cookies, no third-party scripts.</p>
+</div></footer>
+<script src="../fx.js" defer></script>
+<script src="../lang.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" data-root="../../" class="pg-devlog-002">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>47 objetos, cero líneas de código de combate | The King&#x27;s Ascent</title>
+<meta name="description" content="Los objetos escuchan eventos en lugar de editar el combate. Por eso puede haber tantos.">
+<meta name="theme-color" content="#120d0a">
+
+<link rel="canonical" href="https://thekingsascent.com/es/devlog/002.html">
+<link rel="alternate" hreflang="en" href="https://thekingsascent.com/devlog/002.html">
+<link rel="alternate" hreflang="es" href="https://thekingsascent.com/es/devlog/002.html">
+<link rel="alternate" hreflang="x-default" href="https://thekingsascent.com/devlog/002.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The King's Ascent">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="47 objetos, cero líneas de código de combate | The King&#x27;s Ascent">
+<meta property="og:description" content="Los objetos escuchan eventos en lugar de editar el combate. Por eso puede haber tantos.">
+<meta property="og:url" content="https://thekingsascent.com/es/devlog/002.html">
+<meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../pieces.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site"><div class="wrap wide">
+<a class="brand" href="../index.html"><img src="../../assets/logo.png" alt="" width="32" height="32">The King's Ascent</a>
+<nav aria-label="Principal"><ul><li><a href="../index.html">Inicio</a></li><li><a href="../bestiario.html">Bestiario</a></li><li><a href="../roadmap.html">Hoja de ruta</a></li><li><a href="../devlog.html" aria-current="page">Devlog</a></li><li><a href="../como-lo-construi.html">Cómo lo construí</a></li></ul></nav>
+<div class="langsw" role="group" aria-label="Idioma"><a href="../../devlog/002.html" lang="en" hreflang="en" data-lang-switch>EN</a><span aria-hidden="true">|</span><a href="../../es/devlog/002.html" lang="es" hreflang="es" aria-current="true">ES</a></div>
+</div></header>
+<main id="main">
+<div class="banner" aria-hidden="true" style="--bx:400;--by:20;--bw:240;--bh:110"><span class="bn-lamp"></span></div>
+<div class="wrap">
+<article class="prose papel hoja"><p class="muted nota-linea"><a href="../devlog.html">&larr; Devlog</a> &middot; <time datetime="2026-12-04">2026-12-04</time></p><h1>47 objetos, cero líneas de código de combate</h1>
+<h2>El problema</h2>
+<p>Cada objeto nuevo que edita el código de combate hace más difícil el siguiente. Hacia el objeto diez te da miedo tocar nada.</p>
+<h2>La regla que me puse</h2>
+<p><strong>Los objetos nunca modifican el combate ni el flujo de turnos.</strong> Solo se suscriben a un bus de eventos. Cuando pasa algo (un ataque, un daño, una muerte, una pieza que cae, una sala que empieza), el bus lo anuncia. Un objeto puede escuchar y cambiar la carga: reducir el daño, cancelar el ataque, añadir un estado.</p>
+<h2>Un ejemplo</h2>
+<p>El Casco de Dedal («absorbe 2 de daño de cada golpe recibido») es un archivo pequeño. Escucha «daño a punto de aplicarse» y resta 2. La Espuela de Alfiler («+1 PA al inicio de cada turno») escucha el inicio del turno y suma el PA. Ninguno sabe que el otro existe.</p>
+<h2>El inventario</h2>
+<p>El juego tiene 47 objetos: 20 para una sola pieza, 13 globales, 7 consumibles, 6 tintes (reliquias especiales que solo aparecen en la Galería de Pintura, una por pieza) y 1 trofeo. Añadir uno es añadir un archivo.</p>
+<h2>Qué puede salir mal</h2>
+<p>Dos objetos pueden interactuar de formas que no planeé. Esa es la gracia, y también el riesgo.</p>
+<h2>Desbloqueado</h2>
+<p><strong>Polilla Veloz.</strong> Rápida y frágil. Se mueve lejos y ataca en diagonal.</p>
+<h2>Próximamente</h2>
+<p>Devlog 003: el bot que no podía vencer al Gnomo.</p></article>
+</div>
+<section class="archivo lazybg reveal" aria-labelledby="nl-foot">
+<div class="papel hoja">
+<p class="eyebrow">Cartas del Archivo</p>
+<h2 id="nl-foot">Recibe el Archivo cada dos semanas</h2>
+<p>Acceso anticipado a la beta, un voto sobre el próximo jefe y una ficha de enemigo cada vez.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-foot">Cartas del Archivo, cada dos semanas</label>
+<div class="tag"><input id="email-foot" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Suscribirme a la newsletter Cartas del Archivo"><span>Unirme</span></button></div>
+<p class="small">Doble confirmación. Sin spam. <a href="../privacy.html">Nota de privacidad</a>.</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap wide">
+<span class="mini-sello" aria-hidden="true"></span>
+<p>&copy; 2026 Stork Entertainment. <a href="../privacy.html">Privacidad</a> &middot; <a href="../unsubscribe.html">Darse de baja / Borrar mis datos</a> &middot; Sin cookies ni scripts de terceros.</p>
+</div></footer>
+<script src="../../fx.js" defer></script>
+<script src="../../lang.js" defer></script>
+</body>
+</html>

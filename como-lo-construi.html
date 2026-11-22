@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-root="" class="pg-como-lo-construi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it&#x27;s built | The King&#x27;s Ascent</title>
+<meta name="description" content="1,271 tests, Claude Code workflow, a bot simulator and balance decisions.">
+<meta name="theme-color" content="#120d0a">
+
+<link rel="canonical" href="https://thekingsascent.com/como-lo-construi.html">
+<link rel="alternate" hreflang="en" href="https://thekingsascent.com/como-lo-construi.html">
+<link rel="alternate" hreflang="es" href="https://thekingsascent.com/es/como-lo-construi.html">
+<link rel="alternate" hreflang="x-default" href="https://thekingsascent.com/como-lo-construi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The King's Ascent">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="How it&#x27;s built | The King&#x27;s Ascent">
+<meta property="og:description" content="1,271 tests, Claude Code workflow, a bot simulator and balance decisions.">
+<meta property="og:url" content="https://thekingsascent.com/como-lo-construi.html">
+<meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pieces.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lang-hint" id="lang-hint" lang="es" hidden><span>¿Prefieres leer en español?</span> <a href="es/como-lo-construi.html" hreflang="es" data-lang-switch>Ver en español</a><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+<header class="site"><div class="wrap wide">
+<a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32">The King's Ascent</a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="bestiario.html">Bestiary</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="devlog.html">Devlog</a></li><li><a href="como-lo-construi.html" aria-current="page">How it's built</a></li></ul></nav>
+<div class="langsw" role="group" aria-label="Language"><a href="como-lo-construi.html" lang="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="es/como-lo-construi.html" lang="es" hreflang="es" data-lang-switch>ES</a></div>
+</div></header>
+<main id="main">
+<div class="banner" aria-hidden="true" style="--bx:0;--by:50;--bw:300;--bh:110"><span class="bn-lamp"></span></div>
+<div class="wrap">
+<article class="prose papel hoja">
+<h1>How it's built</h1>
+<p class="lead">A solo project, built with Claude Code as a team of assistants, and measured by tests and bots instead of faith.</p>
+<h2>1,271 tests</h2>
+<p>The whole rules engine is covered by <strong>1,271 automated tests</strong> that run in about 40 seconds. Items never touch combat code: they only subscribe to an event bus, so a new object is a new file and a new test. The randomness of every room is seeded, so any run can be replayed exactly.</p>
+<h2>Working with Claude Code</h2>
+<ul>
+<li><code>main</code> only holds what is validated. Everything new lives in a branch, with green tests, and is merged after my explicit approval.</li>
+<li>Agents write code, tests and documentation. They <strong>cannot approve art</strong>: pixel art goes in two phases (static master, then one animation at a time) and I sign off each step.</li>
+<li>Cheap models do the mechanical searching and routine edits; the expensive one does architecture and hard debugging.</li>
+</ul>
+<h2>The bot simulator</h2>
+<p>A headless simulator plays full runs with the same logic as the game (about 0.02 s per run). It does not say whether the game is fun, but it is very good at finding what is broken. What it found in its first pass (1,500 runs per policy):</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Finding</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Maps with no way to the boss without a key</td><td>4.4 to 5.8% of maps; fixed, covered by tests on every floor and 250 seeds</td></tr>
+<tr><td>Skill gap, greedy vs random</td><td>7 times more rooms won</td></tr>
+<tr><td>Attrition</td><td>5.7 HP lost per won fight; bots reach the first boss with 9 to 13 of 33 HP</td></tr>
+<tr><td>Fights that never end</td><td>84 of 1,500 runs hit the 80-turn cap</td></tr>
+<tr><td>Same seed, different run</td><td>9 modules used global randomness; fixed, guarded by a test</td></tr>
+</tbody></table></div>
+<h2>Balance decisions</h2>
+<p>The Garden Gnome boss won 0 of 381 fights against the simple bots, so it looked overtuned. A rollout planner (it tries moves ahead before choosing) won <strong>48%</strong> of them, against 91% for the Cursed Rosebush and 92% for the Iron Toad. Verdict: the Garden Gnome is beatable with good positioning, and the old number was mostly the bot's limit. The same planner won 9.3 rooms per run on average against 3.35 for the greedy bot, and it exposed a real game crash that now has a test.</p>
+<p class="muted">Source: the project's own simulation report, 12 November 2026. The simulator measures regressions and outliers; absolute win rates still need human players.</p>
+</article>
+</div>
+<section class="archivo lazybg reveal" aria-labelledby="nl-foot">
+<div class="papel hoja">
+<p class="eyebrow">Letters from the Archive</p>
+<h2 id="nl-foot">Get the Archive, every two weeks</h2>
+<p>Early access to the beta, a vote on the next boss, and one enemy file at a time.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-foot">Letters from the Archive, every two weeks</label>
+<div class="tag"><input id="email-foot" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Join the newsletter Letters from the Archive"><span>Join</span></button></div>
+<p class="small">Double opt-in. No spam. <a href="privacy.html">Privacy note</a>.</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap wide">
+<span class="mini-sello" aria-hidden="true"></span>
+<p>&copy; 2026 Stork Entertainment. <a href="privacy.html">Privacy</a> &middot; <a href="unsubscribe.html">Unsubscribe / Delete my data</a> &middot; No cookies, no third-party scripts.</p>
+</div></footer>
+<script src="fx.js" defer></script>
+<script src="lang.js" defer></script>
+</body>
+</html>

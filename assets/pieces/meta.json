@@ -1,0 +1,74 @@
+{
+ "rey_idle": {
+  "frames": 6,
+  "fps": 5,
+  "w": 64,
+  "h": 64
+ },
+ "rey_move": {
+  "frames": 6,
+  "fps": 10,
+  "w": 64,
+  "h": 64
+ },
+ "torre_idle": {
+  "frames": 6,
+  "fps": 5,
+  "w": 80,
+  "h": 80
+ },
+ "torre_move": {
+  "frames": 7,
+  "fps": 16,
+  "w": 80,
+  "h": 80
+ },
+ "caballo_idle": {
+  "frames": 6,
+  "fps": 5.0,
+  "w": 64,
+  "h": 64
+ },
+ "caballo_move": {
+  "frames": 6,
+  "fps": 10.0,
+  "w": 64,
+  "h": 64
+ },
+ "alfil_idle": {
+  "frames": 6,
+  "fps": 5,
+  "w": 80,
+  "h": 80
+ },
+ "alfil_move": {
+  "frames": 8,
+  "fps": 16,
+  "w": 80,
+  "h": 80
+ },
+ "reina_idle": {
+  "frames": 6,
+  "fps": 5,
+  "w": 80,
+  "h": 80
+ },
+ "reina_move": {
+  "frames": 8,
+  "fps": 16,
+  "w": 80,
+  "h": 80
+ },
+ "peon_idle": {
+  "frames": 4,
+  "fps": 4,
+  "w": 64,
+  "h": 64
+ },
+ "peon_move": {
+  "frames": 6,
+  "fps": 10,
+  "w": 64,
+  "h": 64
+ }
+}

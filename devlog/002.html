@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-root="../" class="pg-devlog-002">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>47 objects, zero lines of combat code | The King&#x27;s Ascent</title>
+<meta name="description" content="Items listen to events instead of editing the fight. That is why there can be so many.">
+<meta name="theme-color" content="#120d0a">
+
+<link rel="canonical" href="https://thekingsascent.com/devlog/002.html">
+<link rel="alternate" hreflang="en" href="https://thekingsascent.com/devlog/002.html">
+<link rel="alternate" hreflang="es" href="https://thekingsascent.com/es/devlog/002.html">
+<link rel="alternate" hreflang="x-default" href="https://thekingsascent.com/devlog/002.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The King's Ascent">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="47 objects, zero lines of combat code | The King&#x27;s Ascent">
+<meta property="og:description" content="Items listen to events instead of editing the fight. That is why there can be so many.">
+<meta property="og:url" content="https://thekingsascent.com/devlog/002.html">
+<meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pieces.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lang-hint" id="lang-hint" lang="es" hidden><span>¿Prefieres leer en español?</span> <a href="../es/devlog/002.html" hreflang="es" data-lang-switch>Ver en español</a><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+<header class="site"><div class="wrap wide">
+<a class="brand" href="../index.html"><img src="../assets/logo.png" alt="" width="32" height="32">The King's Ascent</a>
+<nav aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../bestiario.html">Bestiary</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../devlog.html" aria-current="page">Devlog</a></li><li><a href="../como-lo-construi.html">How it's built</a></li></ul></nav>
+<div class="langsw" role="group" aria-label="Language"><a href="../devlog/002.html" lang="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="../es/devlog/002.html" lang="es" hreflang="es" data-lang-switch>ES</a></div>
+</div></header>
+<main id="main">
+<div class="banner" aria-hidden="true" style="--bx:400;--by:20;--bw:240;--bh:110"><span class="bn-lamp"></span></div>
+<div class="wrap">
+<article class="prose papel hoja"><p class="muted nota-linea"><a href="../devlog.html">&larr; Devlog</a> &middot; <time datetime="2026-12-04">2026-12-04</time></p><h1>47 objects, zero lines of combat code</h1>
+<h2>The problem</h2>
+<p>Every new object that edits the combat code makes the next one harder. By object ten you're afraid to touch anything.</p>
+<h2>The rule I set</h2>
+<p><strong>Items never modify the combat or the turn flow.</strong> They only subscribe to an event bus. When something happens (an attack, damage, a kill, a piece dying, a room starting), the bus announces it. An object can listen and change the payload: reduce the damage, cancel the attack, add a status.</p>
+<h2>An example</h2>
+<p>The Thimble Helmet ("absorbs 2 damage from every hit received") is one small file. It listens for "damage about to be dealt" and subtracts 2. The Pin Spur ("+1 AP at the start of every turn") listens for the turn start and adds the AP. Neither knows the other exists.</p>
+<h2>The inventory</h2>
+<p>The game has 47 objects: 20 for a single piece, 13 global, 7 consumables, 6 dyes (special relics only found in the Painting Gallery, one per piece) and 1 trophy. Adding one means adding one file.</p>
+<h2>What can go wrong</h2>
+<p>Two objects can interact in ways I didn't plan. That is the point, and also the risk.</p>
+<h2>Unlocked</h2>
+<p><strong>Swift Moth.</strong> Fast and fragile. Moves far and attacks diagonally.</p>
+<h2>Next</h2>
+<p>Devlog 003: the bot that couldn't beat the Garden Gnome.</p></article>
+</div>
+<section class="archivo lazybg reveal" aria-labelledby="nl-foot">
+<div class="papel hoja">
+<p class="eyebrow">Letters from the Archive</p>
+<h2 id="nl-foot">Get the Archive, every two weeks</h2>
+<p>Early access to the beta, a vote on the next boss, and one enemy file at a time.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-foot">Letters from the Archive, every two weeks</label>
+<div class="tag"><input id="email-foot" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Join the newsletter Letters from the Archive"><span>Join</span></button></div>
+<p class="small">Double opt-in. No spam. <a href="../privacy.html">Privacy note</a>.</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap wide">
+<span class="mini-sello" aria-hidden="true"></span>
+<p>&copy; 2026 Stork Entertainment. <a href="../privacy.html">Privacy</a> &middot; <a href="../unsubscribe.html">Unsubscribe / Delete my data</a> &middot; No cookies, no third-party scripts.</p>
+</div></footer>
+<script src="../fx.js" defer></script>
+<script src="../lang.js" defer></script>
+</body>
+</html>

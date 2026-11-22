@@ -1,0 +1,1571 @@
+{
+ "generated": "2026-11-21",
+ "zones": [
+  {
+   "id": 1,
+   "name_es": "El Jardín",
+   "name_en": "The Garden",
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ]
+  },
+  {
+   "id": 2,
+   "name_es": "El Umbral",
+   "name_en": "The Threshold",
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ]
+  },
+  {
+   "id": 3,
+   "name_es": "La Entrada",
+   "name_en": "The Entrance",
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ]
+  },
+  {
+   "id": 4,
+   "name_es": "Las Estancias",
+   "name_en": "The Rooms",
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ]
+  },
+  {
+   "id": 5,
+   "name_es": "Las Profundidades",
+   "name_en": "The Depths",
+   "floors": [
+    "depths_chess",
+    "depths_checkers",
+    "depths_go",
+    "depths_parcheesi"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "hormiga",
+   "name": "Hormiga Obrera",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/hormiga.png",
+   "name_en": "Worker Ant",
+   "description_es": "Trabaja sin descanso para una reina que nadie ha visto. Tú eres, al parecer, la plaga.",
+   "description_en": "She works tirelessly for a queen nobody has seen. You, apparently, are the pest.",
+   "behavior_es": "Avanza una casilla en línea recta, pero solo ataca en diagonal.",
+   "behavior_en": "Steps one square in a straight line, but only attacks diagonally.",
+   "stats": {
+    "hp": 4,
+    "ap": 1,
+    "damage": 1
+   },
+   "status": "published"
+  },
+  {
+   "id": "polilla",
+   "name": "Polilla Veloz",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/polilla.png",
+   "name_en": "Swift Moth",
+   "description_es": "Busca la luz y, por desgracia, la luz eres tú.",
+   "description_en": "She chases the light and, unfortunately, you are the light.",
+   "behavior_es": "Se mueve hasta 2 casillas en cualquier dirección (a veces al azar) y solo golpea a las piezas ortogonalmente adyacentes; puede moverse dos veces por turno.",
+   "behavior_en": "Moves up to 2 squares in any direction (sometimes at random) and only hits orthogonally adjacent pieces; can move twice per turn.",
+   "stats": {
+    "hp": 2,
+    "ap": 3,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "abeja",
+   "name": "Abeja Obrera",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/abeja.png",
+   "name_en": "Worker Bee",
+   "description_es": "Zumba con la seguridad de quien no ha leído tu manual de piezas.",
+   "description_en": "She buzzes with the confidence of someone who never read your piece manual.",
+   "behavior_es": "Se mueve y ataca en diagonal hasta 2 casillas; solo se la puede golpear cuerpo a cuerpo, los ataques de largo alcance no la tocan.",
+   "behavior_en": "Moves and attacks diagonally up to 2 squares; only melee hits can reach her, long-range attacks pass her by.",
+   "stats": {
+    "hp": 3,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "lombriz",
+   "name": "Lombriz Excavadora",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/lombriz.png",
+   "name_en": "Tunneling Worm",
+   "description_es": "Lleva años bajo tierra y ha perdido el interés por la cortesía.",
+   "description_en": "Years underground have cost her all interest in manners.",
+   "behavior_es": "Un turno marca una casilla del suelo; al siguiente emerge allí y golpea a todas las piezas ortogonalmente adyacentes.",
+   "behavior_en": "One turn she marks a square; the next she bursts out there and hits every orthogonally adjacent piece.",
+   "stats": {
+    "hp": 8,
+    "ap": 1,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "mantis",
+   "name": "Mantis Cazadora",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/mantis.png",
+   "name_en": "Hunting Mantis",
+   "description_es": "Reza mucho. Rara vez por ti.",
+   "description_en": "She prays a lot. Rarely for you.",
+   "behavior_es": "Salta como un caballo y dispone de 4 PA: puede saltar dos veces o saltar y atacar, pero solo un ataque por turno.",
+   "behavior_en": "Jumps like a knight and has 4 AP: two jumps, or a jump and an attack, but only one attack per turn.",
+   "stats": {
+    "hp": 5,
+    "ap": 4,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "bota",
+   "name": "Bota Huérfana",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/bota.png",
+   "name_en": "Orphaned Boot",
+   "description_es": "Nadie sabe dónde está su pareja. Tampoco quieren preguntarle.",
+   "description_en": "Nobody knows where its pair is. Nobody wants to ask.",
+   "behavior_es": "Se mueve hasta 2 casillas en recta; su golpe empuja 2 casillas a la víctima (1 daño extra si choca con el borde, y arrastra hasta 3 piezas en cadena).",
+   "behavior_en": "Moves up to 2 squares in a straight line; its hit shoves the victim 2 squares (1 extra damage on hitting the edge, dragging up to 3 pieces in a chain).",
+   "stats": {
+    "hp": 5,
+    "ap": 3,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "carrete",
+   "name": "Carrete de Bramante",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/carrete.png",
+   "name_en": "Twine Bobbin",
+   "description_es": "Lo único que quiere es dejar el jardín bien atado.",
+   "description_en": "All it wants is to leave the garden neatly tied up.",
+   "behavior_es": "No ataca. Deja tras de sí un rastro de hilo de hasta 4 casillas por el que ninguna pieza (salvo él) puede pasar.",
+   "behavior_en": "Never attacks. Leaves a trail of thread, up to 4 squares long, that no piece but itself can cross.",
+   "stats": {
+    "hp": 6,
+    "ap": 2,
+    "damage": 0
+   },
+   "status": "published"
+  },
+  {
+   "id": "espantapajaros",
+   "name": "Espantapájaros de Trapo",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/espantapajaros.png",
+   "name_en": "Rag Scarecrow",
+   "description_es": "Espanta pájaros. Con las personas el resultado es más variable.",
+   "description_en": "He scares birds. With people the results vary.",
+   "behavior_es": "Se gira hacia la pieza más cercana y golpea al instante en forma de T (3 casillas al frente más una a cada lado de la primera); después avanza hasta 3 casillas.",
+   "behavior_en": "Turns to the nearest piece and strikes instantly in a T shape (3 squares ahead plus one to each side of the first); then advances up to 3 squares.",
+   "stats": {
+    "hp": 7,
+    "ap": 2,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "tijera",
+   "name": "Tijera de Podar",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/tijera.png",
+   "name_en": "Pruning Shears",
+   "description_es": "Corta por lo sano. Y por lo poco sano también.",
+   "description_en": "She cuts to the chase. And everything else.",
+   "behavior_es": "Se mueve en diagonal hasta 2 casillas y ataca por la diagonal con 4 de daño; poca vida.",
+   "behavior_en": "Moves diagonally up to 2 squares and strikes along the diagonal for 4 damage; very little health.",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 4
+   },
+   "status": "published"
+  },
+  {
+   "id": "maceta",
+   "name": "Maceta Escapada",
+   "type": "enemy",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/maceta.png",
+   "name_en": "Runaway Flowerpot",
+   "description_es": "Se escapó del porche. No llegó muy lejos, pero lo intentó.",
+   "description_en": "It escaped from the porch. It didn't get far, but it tried.",
+   "behavior_es": "Se mueve 1 acción por turno, hasta 2 casillas en recta; tiene 10 de vida y se limita a estorbar.",
+   "behavior_en": "Takes one action per turn, up to 2 squares in a straight line; has 10 health and mostly just gets in the way.",
+   "stats": {
+    "hp": 10,
+    "ap": 1,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "cepillo",
+   "name": "Cepillo Limpiabotas",
+   "type": "enemy",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Bootblack Brush",
+   "description_es": "Ha pulido tantas botas que ahora pule intrusos.",
+   "description_en": "It has polished so many boots it now polishes intruders.",
+   "behavior_es": "Barre las 3 casillas de su frente y empuja una casilla más a cada pieza golpeada; si no hay nadie delante, avanza hasta 2 pasos y barre si alguien aparece.",
+   "behavior_en": "Sweeps the 3 squares in front of it and shoves each hit piece one square further; if nobody is in reach it advances up to 2 steps and sweeps if someone shows up.",
+   "stats": {
+    "hp": 7,
+    "ap": 3,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "chincheta",
+   "name": "Chincheta Suelta",
+   "type": "enemy",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Loose Thumbtack",
+   "description_es": "Pequeña, discreta, y siempre donde pisas.",
+   "description_en": "Small, discreet, and always right where you step.",
+   "behavior_es": "Se mueve en diagonal hasta 2 casillas y ataca en diagonal con 4 de daño, pero solo tiene 2 de vida.",
+   "behavior_en": "Moves diagonally up to 2 squares and attacks diagonally for 4 damage, but has only 2 health.",
+   "stats": {
+    "hp": 2,
+    "ap": 2,
+    "damage": 4
+   },
+   "status": "published"
+  },
+  {
+   "id": "hormiga_voladora",
+   "name": "Hormiga Voladora",
+   "type": "enemy",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Flying Ant",
+   "description_es": "Descubrió las alas el mismo día que descubrió el rencor.",
+   "description_en": "She discovered wings the same day she discovered resentment.",
+   "behavior_es": "Salta como un caballo e ignora el terreno (hilo, baba, telaraña), aunque la basura sigue cortándole el paso.",
+   "behavior_en": "Jumps like a knight and ignores terrain (thread, slime, webs), though trash still blocks her.",
+   "stats": {
+    "hp": 3,
+    "ap": 3,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "grapadora",
+   "name": "Grapadora Oxidada",
+   "type": "enemy",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Rusty Stapler",
+   "description_es": "Lleva años sin recargar. Aun así, te sigue mirando.",
+   "description_en": "It hasn't been reloaded in years. It still keeps looking at you.",
+   "behavior_es": "Inmóvil. En los turnos impares marca a la pieza con más vida; en los pares dispara: 3 de daño y el estado «grapado».",
+   "behavior_en": "Immobile. On odd turns it marks the piece with the most health; on even turns it fires for 3 damage and the 'stapled' status.",
+   "stats": {
+    "hp": 5,
+    "ap": 0,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "caracol",
+   "name": "Caracol de Felpudo",
+   "type": "enemy",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Doormat Snail",
+   "description_es": "Lento, viscoso y con una vida interior que prefieres no conocer.",
+   "description_en": "Slow, slimy, with an inner life you would rather not know about.",
+   "behavior_es": "Avanza 1 casilla ortogonal por turno y deja baba (4 turnos) en la casilla que abandona; no resbala por su propia baba.",
+   "behavior_en": "Crawls 1 orthogonal square per turn and leaves slime (4 turns) on the square it leaves; it never slips on its own slime.",
+   "stats": {
+    "hp": 5,
+    "ap": 1,
+    "damage": 1
+   },
+   "status": "published"
+  },
+  {
+   "id": "llavero",
+   "name": "Llavero Magnético",
+   "type": "enemy",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Magnetic Keychain",
+   "description_es": "Atrae lo que se parece a una llave. Tú, por lo visto, lo eres.",
+   "description_en": "It attracts whatever resembles a key. You, apparently, qualify.",
+   "behavior_es": "Se mueve como un rey y, tras moverse, atrae 1 casilla hacia sí a las piezas de su fila o columna si el camino está libre.",
+   "behavior_en": "Moves like a king and, after moving, pulls every piece in its row or column 1 square toward itself if the path is clear.",
+   "stats": {
+    "hp": 4,
+    "ap": 1,
+    "damage": 1
+   },
+   "status": "published"
+  },
+  {
+   "id": "avion",
+   "name": "Avión de Papel Comercial",
+   "type": "elite",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Paper Commercial Plane",
+   "description_es": "Hecho con la última carta de reclamación sin contestar.",
+   "description_en": "Folded from the last unanswered complaint letter.",
+   "behavior_es": "Debe moverse exactamente 3 casillas en diagonal; si cae sobre una pieza, ambos reciben 3 de daño, y si no puede moverse, se destruye y deja basura que bloquea la casilla.",
+   "behavior_en": "Must move exactly 3 squares diagonally; if it lands on a piece both take 3 damage, and if it cannot move it crumples and leaves trash blocking the square.",
+   "stats": {
+    "hp": 2,
+    "ap": 3,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "arana",
+   "name": "Araña de Rincón",
+   "type": "elite",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Corner Spider",
+   "description_es": "Vive en el rincón desde antes de que hubiera rincón.",
+   "description_en": "She has lived in the corner since before there was a corner.",
+   "behavior_es": "Salta como un caballo y, tras cada aterrizaje, teje telaraña en las 4 casillas ortogonales vecinas (+1 PA al cruzarlas).",
+   "behavior_en": "Jumps like a knight and, after each landing, spins webs on the 4 orthogonal neighbours (+1 AP to cross them).",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "soldadito",
+   "name": "Soldadito de Plomo",
+   "type": "enemy",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2",
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Tin Soldier",
+   "description_es": "Lleva firme desde antes de la guerra. Nadie le ha dicho que terminó.",
+   "description_en": "He has stood at attention since before the war. Nobody told him it ended.",
+   "behavior_es": "Infantería: avanza 1 casilla en recta y ataca solo en diagonal.",
+   "behavior_en": "Infantry: steps 1 square straight and only attacks diagonally.",
+   "stats": {
+    "hp": 4,
+    "ap": 1,
+    "damage": 1
+   },
+   "status": "published"
+  },
+  {
+   "id": "granadero",
+   "name": "Granadero Petardo",
+   "type": "enemy",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2",
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Firecracker Grenadier",
+   "description_es": "Su bomba es de juguete. Su entusiasmo, no tanto.",
+   "description_en": "His bomb is a toy. His enthusiasm is not.",
+   "behavior_es": "Se mueve como infantería; al morir explota en radio 1: 2 de daño a todas las piezas adyacentes (también enemigas) y quema las 8 casillas durante 2 turnos.",
+   "behavior_en": "Moves like infantry; when he dies he explodes in radius 1: 2 damage to every adjacent piece (enemies too) and scorches the 8 squares for 2 turns.",
+   "stats": {
+    "hp": 3,
+    "ap": 1,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "hormiga_zocalo",
+   "name": "Hormiga del Zócalo",
+   "type": "enemy",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Baseboard Ant",
+   "description_es": "Lleva siglos viviendo detrás del zócalo. Está de mal humor.",
+   "description_en": "She has lived behind the skirting board for centuries. She is in a mood.",
+   "behavior_es": "Se mueve como infantería; el primer golpe que recibe en el combate no le hace daño.",
+   "behavior_en": "Moves like infantry; the first hit she takes in a fight does no damage.",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "ciempies",
+   "name": "Ciempiés del Rodapié",
+   "type": "elite",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Baseboard Centipede",
+   "description_es": "Cien patas, ninguna con ganas de saludarte.",
+   "description_en": "A hundred legs, none of them keen to greet you.",
+   "behavior_es": "Un cuerpo segmentado de 8 de vida compartida: la cabeza avanza 1 casilla ortogonal y el cuerpo la sigue en cascada; solo la cabeza ataca y deja «constricción» 1 turno.",
+   "behavior_en": "A segmented body sharing 8 health: the head advances 1 orthogonal square with the body following in a cascade; only the head attacks, leaving 'constriction' for 1 turn.",
+   "stats": {
+    "hp": 8,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "cubo",
+   "name": "Cubo de Letras Barnizado",
+   "type": "elite",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Varnished Letter Block",
+   "description_es": "Aprendió a leer con él. El cubo, a no moverse.",
+   "description_en": "You learned to read with it. It learned not to budge.",
+   "behavior_es": "Se mueve hasta 2 casillas en recta; tiene 10 de vida y es inamovible: ningún empuje le afecta.",
+   "behavior_en": "Moves up to 2 squares in a straight line; has 10 health and cannot be moved by any push effect.",
+   "stats": {
+    "hp": 10,
+    "ap": 1,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "caballito",
+   "name": "Caballito de Muelle",
+   "type": "enemy",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Spring Hobby Horse",
+   "description_es": "Cargado de muelle y de ideas poco amables.",
+   "description_en": "Loaded with spring and with unkind ideas.",
+   "behavior_es": "Salta como un caballo; si gasta sus 2 PA en saltar queda cargado y su siguiente ataque hace +1 de daño y empuja 1 casilla (pierde la carga si lo hieren).",
+   "behavior_en": "Jumps like a knight; if it spends both AP jumping it is charged, and its next attack deals +1 damage and shoves 1 square (the charge is lost if it is hurt).",
+   "stats": {
+    "hp": 5,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "muneca",
+   "name": "Muñeca de Costura",
+   "type": "enemy",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Rag Doll",
+   "description_es": "Cose con una aguja y con una paciencia que da escalofríos.",
+   "description_en": "She sews with a needle and a patience that gives you the shivers.",
+   "behavior_es": "Se mueve en diagonal hasta 2 casillas; su golpe «engancha» a la pieza, que no podrá moverse en su siguiente turno (sí atacar).",
+   "behavior_en": "Moves diagonally up to 2 squares; her hit 'snags' the piece, which cannot move next turn (it can still attack).",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "peonza",
+   "name": "Peonza Astillada",
+   "type": "enemy",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Chipped Spinning Top",
+   "description_es": "Gira desde que la soltaron. Nadie recuerda cuándo.",
+   "description_en": "It has been spinning since they let go. Nobody remembers when.",
+   "behavior_es": "No elige objetivo: recorre una espiral desde el centro del tablero (1 casilla por turno), da la vuelta al llegar a los extremos y atropella con 3 de daño y empuje de 1 casilla a quien se cruce.",
+   "behavior_en": "Picks no target: follows a spiral out from the centre of the board (1 square per turn), reverses at the ends, and tramples anyone on its path for 3 damage and a 1-square shove.",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "tamborcito",
+   "name": "Tamborcito de Marcha",
+   "type": "elite",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "March Drummer",
+   "description_es": "Marca el paso. El de los demás, claro; el suyo es opcional.",
+   "description_en": "He keeps the beat. Everyone else's, that is; his own is optional.",
+   "behavior_es": "Se mueve como un rey y no ataca; al final de su turno da +1 PA al aliado más cercano en radio 2.",
+   "behavior_en": "Moves like a king and never attacks; at the end of his turn he grants +1 AP to the nearest ally within radius 2.",
+   "stats": {
+    "hp": 5,
+    "ap": 1,
+    "damage": 0
+   },
+   "status": "published"
+  },
+  {
+   "id": "trenecito",
+   "name": "Trenecito de Cuerda",
+   "type": "enemy",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Clockwork Train",
+   "description_es": "Solo conoce un camino y no admite sugerencias.",
+   "description_en": "It knows exactly one track and takes no suggestions.",
+   "behavior_es": "Se orienta hacia el jugador más cercano y avanza 3 casillas en línea; al chocar con una pieza hace 3 de daño, empuja 1 casilla y se detiene; si choca con el borde queda aturdido 1 turno.",
+   "behavior_en": "Faces the nearest player and rolls 3 squares in a line; on hitting a piece it deals 3 damage, shoves 1 square and stops; hitting the edge stuns it for 1 turn.",
+   "stats": {
+    "hp": 7,
+    "ap": 2,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "soldadito_general",
+   "name": "Soldadito General",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Toy General",
+   "description_es": "Ascendió por antigüedad. Y por una paciencia infinita.",
+   "description_en": "Promoted for seniority, and for infinite patience.",
+   "behavior_es": "Como el soldadito (avanza recto, ataca en diagonal) pero con 6 de vida y 2 PA.",
+   "behavior_en": "Like the toy soldier (steps straight, attacks diagonally) but with 6 health and 2 AP.",
+   "stats": {
+    "hp": 6,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "automata",
+   "name": "Automata de Cuerda",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Clockwork Automaton",
+   "description_es": "Da cuerda a su propia lógica, y no es mucha.",
+   "description_en": "It winds up its own logic, and there isn't much.",
+   "behavior_es": "Avanza en una dirección fija y gira 90° en sentido horario cada vez que choca; trayectoria predecible, ataque en diagonal como la infantería.",
+   "behavior_en": "Advances in a fixed direction and turns 90 degrees clockwise whenever it bumps into something; a predictable path, with infantry-style diagonal attacks.",
+   "stats": {
+    "hp": 5,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "matrioska",
+   "name": "Matrioska",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Matryoshka",
+   "description_es": "Dentro de cada una hay otra. Y las otras tienen peor carácter.",
+   "description_en": "There is another one inside. And the others have worse tempers.",
+   "behavior_es": "Se mueve hasta 2 casillas en recta; al morir libera 2 matrioskas interiores en casillas adyacentes libres.",
+   "behavior_en": "Moves up to 2 squares in a straight line; when destroyed it releases 2 inner matryoshkas onto free adjacent squares.",
+   "stats": {
+    "hp": 8,
+    "ap": 1,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "matrioska_interior",
+   "name": "Matrioska Interior",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Inner Matryoshka",
+   "description_es": "La pequeña que se cree grande. Tiene un punto.",
+   "description_en": "The little one who thinks she is big. She has a point.",
+   "behavior_es": "Se mueve hasta 2 casillas en recta con 2 PA; 3 de vida y no se divide más al morir.",
+   "behavior_en": "Moves up to 2 squares in a straight line with 2 AP; 3 health, and does not split again when destroyed.",
+   "stats": {
+    "hp": 3,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "peonza_lacada",
+   "name": "Peonza Lacada",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Lacquered Top",
+   "description_es": "Laca por fuera, rencor por dentro.",
+   "description_en": "Lacquer outside, grudge inside.",
+   "behavior_es": "Sigue la misma espiral que la peonza astillada; tras invertir su marcha en el extremo, su siguiente atropello hace 5 de daño en lugar de 4.",
+   "behavior_en": "Follows the same spiral as the splintered top; after reversing at the edge, its next trample deals 5 damage instead of 4.",
+   "stats": {
+    "hp": 6,
+    "ap": 2,
+    "damage": 4
+   },
+   "status": "published"
+  },
+  {
+   "id": "muneca_porcelana",
+   "name": "Muneca de Porcelana",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Porcelain Doll",
+   "description_es": "Preciosa, frágil y bastante menos inocente de lo que sugiere el vestido.",
+   "description_en": "Lovely, fragile and far less innocent than the dress suggests.",
+   "behavior_es": "Se mueve en diagonal hasta 2 casillas; tiene 1 de vida y al romperse estalla en radio 1 con 3 de daño.",
+   "behavior_en": "Moves diagonally up to 2 squares; has 1 health and shatters in radius 1 for 3 damage when broken.",
+   "stats": {
+    "hp": 1,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "tamborilero_gala",
+   "name": "Tamborilero de Gala",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Gala Drummer",
+   "description_es": "El uniforme es de gala. La puntería, también.",
+   "description_en": "The uniform is formal. So is the timing.",
+   "behavior_es": "Se mueve como un rey y no ataca; al final de su turno todos los aliados en radio 2 ganan +1 PA. Máximo uno por sala.",
+   "behavior_en": "Moves like a king and never attacks; at the end of his turn every ally within radius 2 gains +1 AP. At most one per room.",
+   "stats": {
+    "hp": 6,
+    "ap": 1,
+    "damage": 0
+   },
+   "status": "published"
+  },
+  {
+   "id": "caja_musica",
+   "name": "Caja de Musica",
+   "type": "elite",
+   "zone": 4,
+   "floors": [
+    "rooms_1",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Music Box",
+   "description_es": "Una melodía que nunca terminó. Mejor no averiguar por qué.",
+   "description_en": "A tune that never finished. Best not to ask why.",
+   "behavior_es": "Inmóvil y sin ataque; mientras viva, todos los enemigos ganan +1 PA al inicio de su turno. Máximo una por sala.",
+   "behavior_en": "Immobile and harmless by itself; while it lives every enemy gains +1 AP at the start of its turn. At most one per room.",
+   "stats": {
+    "hp": 4,
+    "ap": 0,
+    "damage": 0
+   },
+   "status": "published"
+  },
+  {
+   "id": "payaso",
+   "name": "Payaso de Resorte",
+   "type": "elite",
+   "zone": 4,
+   "floors": [
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Jack-in-the-Box",
+   "description_es": "Sonríe. Sonríe demasiado.",
+   "description_en": "He smiles. He smiles far too much.",
+   "behavior_es": "Se mueve como un rey (ignora el terreno), salta junto a la pieza más cercana y explota: 4 de daño en radio 1 a todos, incluido él.",
+   "behavior_en": "Moves like a king (ignoring terrain), leaps next to the nearest piece and explodes: 4 damage in radius 1 to everyone, himself included.",
+   "stats": {
+    "hp": 3,
+    "ap": 2,
+    "damage": 4
+   },
+   "status": "published"
+  },
+  {
+   "id": "marioneta",
+   "name": "Marioneta de Salon",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Salon Puppet",
+   "description_es": "Alguien maneja los hilos. Hace tiempo que no se le ve.",
+   "description_en": "Someone is pulling the strings. They haven't been seen in a while.",
+   "behavior_es": "Se mueve en diagonal hasta 2 casillas; al atacar arrastra a la pieza 1 casilla hacia ella.",
+   "behavior_en": "Moves diagonally up to 2 squares; when it attacks it drags the piece 1 square toward itself.",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "candelabro",
+   "name": "Candelabro",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1"
+   ],
+   "sprite": null,
+   "name_en": "Candelabra",
+   "description_es": "Ilumina la sala. Y, de paso, a quien está cerca.",
+   "description_en": "It lights the room. And, incidentally, anyone close by.",
+   "behavior_es": "Inmóvil e inamovible; cada turno quema las 4 casillas ortogonales vecinas (2 turnos) y daña 1 a las piezas jugadoras que estén en ellas. Máximo uno por sala.",
+   "behavior_en": "Immobile and immovable; each turn it scorches the 4 orthogonal neighbours (2 turns) and deals 1 damage to any player piece there. At most one per room.",
+   "stats": {
+    "hp": 8,
+    "ap": 0,
+    "damage": 0
+   },
+   "status": "published"
+  },
+  {
+   "id": "salero",
+   "name": "Salero",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1"
+   ],
+   "sprite": null,
+   "name_en": "Salt Shaker",
+   "description_es": "Pequeño, blanco y con ideas muy fijas sobre quién se queda quieto.",
+   "description_en": "Small, white and very firm about who stays put.",
+   "behavior_es": "Se mueve como un rey; su ataque hace poco daño pero deja a la pieza «inmovilizada» 1 turno.",
+   "behavior_en": "Moves like a king; its attack deals little damage but leaves the piece 'immobilised' for 1 turn.",
+   "stats": {
+    "hp": 3,
+    "ap": 1,
+    "damage": 1
+   },
+   "status": "published"
+  },
+  {
+   "id": "pimentero",
+   "name": "Pimentero",
+   "type": "enemy",
+   "zone": 4,
+   "floors": [
+    "rooms_1"
+   ],
+   "sprite": null,
+   "name_en": "Pepper Shaker",
+   "description_es": "Pica. Mucho. Y con motivo.",
+   "description_en": "It stings. A lot. On purpose.",
+   "behavior_es": "Se mueve como un rey; su ataque aplica quemadura, que dura 3 turnos si la pieza estaba inmovilizada (por ejemplo por un salero).",
+   "behavior_en": "Moves like a king; its attack applies burn, which lasts 3 turns if the piece was immobilised (say, by a salt shaker).",
+   "stats": {
+    "hp": 3,
+    "ap": 1,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "ficha",
+   "name": "Ficha de Mesa",
+   "type": "enemy",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Game Piece",
+   "description_es": "Se mueve hasta donde la tirada le permite. No pregunta más.",
+   "description_en": "It goes as far as the roll allows. It asks no further questions.",
+   "behavior_es": "Se mueve hasta 3 casillas en recta y ataca solo a las piezas ortogonalmente adyacentes; suele venir en grupos.",
+   "behavior_en": "Moves up to 3 squares in a straight line and only attacks orthogonally adjacent pieces; usually shows up in groups.",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "dado",
+   "name": "Dado de Juego",
+   "type": "enemy",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Game Die",
+   "description_es": "El destino, con seis caras. En esta versión, cuatro.",
+   "description_en": "Fate, with six faces. In this edition, four.",
+   "behavior_es": "Se mueve como un rey; cada turno tira el dado y su daño vale entre 1 y 4.",
+   "behavior_en": "Moves like a king; every turn it rolls and its damage is a random 1 to 4.",
+   "stats": {
+    "hp": 5,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "reloj_arena",
+   "name": "Reloj de Arena",
+   "type": "elite",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Hourglass",
+   "description_es": "Cada grano que cae es un turno que no vuelve.",
+   "description_en": "Every falling grain is a turn that doesn't come back.",
+   "behavior_es": "Se mueve como un rey y no ataca; cada turno quita 1 PA a las piezas jugadoras en radio 2.",
+   "behavior_en": "Moves like a king and never attacks; every turn it drains 1 AP from player pieces within radius 2.",
+   "stats": {
+    "hp": 6,
+    "ap": 1,
+    "damage": 0
+   },
+   "status": "published"
+  },
+  {
+   "id": "peon_oscuro",
+   "name": "Peon Oscuro",
+   "type": "enemy",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Dark Pawn",
+   "description_es": "Una pieza que alguien dejó sin color. O con demasiado.",
+   "description_en": "A piece somebody left without colour. Or with too much.",
+   "behavior_es": "Invocado por el Rey Usurpador: se mueve y ataca como un peón.",
+   "behavior_en": "Summoned by the Usurper King: moves and attacks like a pawn.",
+   "stats": {
+    "hp": 2,
+    "ap": 1,
+    "damage": 1
+   },
+   "status": "published"
+  },
+  {
+   "id": "torre_oscura",
+   "name": "Torre Oscura",
+   "type": "enemy",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Dark Rook",
+   "description_es": "Una fortaleza con un solo mandato: estorbar.",
+   "description_en": "A fortress with a single mandate: be in the way.",
+   "behavior_es": "Invocada por el Rey Usurpador: se mueve y ataca en líneas rectas como una torre.",
+   "behavior_en": "Summoned by the Usurper King: moves and attacks in straight lines like a rook.",
+   "stats": {
+    "hp": 5,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "alfil_oscuro",
+   "name": "Alfil Oscuro",
+   "type": "enemy",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Dark Bishop",
+   "description_es": "Se acerca de lado, como las malas noticias.",
+   "description_en": "It approaches sideways, like bad news.",
+   "behavior_es": "Invocado por el Rey Usurpador: se mueve y ataca por las diagonales como un alfil.",
+   "behavior_en": "Summoned by the Usurper King: moves and attacks along diagonals like a bishop.",
+   "stats": {
+    "hp": 4,
+    "ap": 2,
+    "damage": 2
+   },
+   "status": "published"
+  },
+  {
+   "id": "caballo_oscuro",
+   "name": "Caballo Oscuro",
+   "type": "enemy",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Dark Knight",
+   "description_es": "Salta por encima de todo, incluida la cortesía.",
+   "description_en": "It leaps over everything, courtesy included.",
+   "behavior_es": "Invocado por el Rey Usurpador: salta en L como un caballo, con 3 de daño pero solo 3 de vida.",
+   "behavior_en": "Summoned by the Usurper King: jumps in an L like a knight, dealing 3 damage but having only 3 health.",
+   "stats": {
+    "hp": 3,
+    "ap": 2,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "dama_oscura",
+   "name": "Dama Oscura",
+   "type": "enemy",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Dark Queen",
+   "description_es": "La corona no es suya, pero la lleva con soltura.",
+   "description_en": "The crown isn't hers, but she wears it with ease.",
+   "behavior_es": "Invocada por el Rey Usurpador: se mueve y ataca como una dama, en cualquier dirección y distancia.",
+   "behavior_en": "Summoned by the Usurper King: moves and attacks like a queen, any direction and distance.",
+   "stats": {
+    "hp": 6,
+    "ap": 2,
+    "damage": 3
+   },
+   "status": "published"
+  },
+  {
+   "id": "rosal",
+   "name": "El Rosal Maldito",
+   "type": "boss",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/rosal.png",
+   "name_en": "The Cursed Rosebush",
+   "description_es": "Floreció en un rincón del jardín al que nadie se atrevió a poner nombre. Ahora le sobran espinas.",
+   "description_en": "It bloomed in a corner of the garden nobody dared name. It now has spines to spare.",
+   "behavior_es": "El tallo (2x2, 40 de vida) es invulnerable mientras queden pétalos vivos; los pétalos huyen de ti y las espinas marcan casillas (barrera, presión y, al final, espiral) antes de golpear.",
+   "behavior_en": "The stem (2x2, 40 health) is invulnerable while any petal lives; the petals flee from you and the thorns mark squares (barrier, pressure and, finally, spiral) before striking.",
+   "stats": {
+    "hp": 40
+   },
+   "status": "published"
+  },
+  {
+   "id": "gnomo",
+   "name": "El Gnomo de Jardín",
+   "type": "boss",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/gnomo.png",
+   "name_en": "The Garden Gnome",
+   "description_es": "Sonríe desde que lo plantaron. Nadie sabe si es una amenaza o simple costumbre.",
+   "description_en": "He has smiled since the day he was planted. Nobody knows whether it is a threat or a habit.",
+   "behavior_es": "Alterna telegrafía y embestida: marca una banda y carga en línea recta hasta el borde (4 de daño y empuje a quien atropella), dejando hasta 2 fragmentos de porcelana al parar.",
+   "behavior_en": "Alternates telegraph and charge: marks a band and rushes in a straight line to the edge (4 damage and a shove to anyone run over), leaving up to 2 porcelain fragments when he stops.",
+   "stats": {
+    "hp": 50,
+    "damage": 4
+   },
+   "status": "published"
+  },
+  {
+   "id": "sapo",
+   "name": "El Sapo de Hierro",
+   "type": "boss",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": "assets/bestiario/sapo.png",
+   "name_en": "The Iron Toad",
+   "description_es": "Croa con voz de verja oxidada. Todo en él es peso y paciencia.",
+   "description_en": "He croaks like a rusty gate. Everything about him is weight and patience.",
+   "behavior_es": "Salta en L larga al punto con más piezas tuyas: 5 de daño en la zona de aterrizaje y empuje fuera; deja herrumbre 3 turnos que anula todos los PA de quien empiece ahí.",
+   "behavior_en": "Leaps in a long L to wherever most of your pieces stand: 5 damage on landing and a shove out; leaves rust for 3 turns that zeroes the AP of anyone starting a turn on it.",
+   "stats": {
+    "hp": 45,
+    "damage": 5
+   },
+   "status": "published"
+  },
+  {
+   "id": "aldaba",
+   "name": "La Aldaba de León",
+   "type": "boss",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "The Lion Door Knocker",
+   "description_es": "Llama a una puerta que nadie quiere que se abra. Ahora llama a la tuya.",
+   "description_en": "It knocks on a door nobody wants opened. Now it knocks on yours.",
+   "behavior_es": "Cuerpo 2x2 de 55 de vida en ciclo de tres pasos (telegrafía, martillazo, anclaje); solo recibe daño por la espalda, y el martillazo empuja y astilla el suelo.",
+   "behavior_en": "A 2x2 body with 55 health on a three-step cycle (telegraph, hammer, anchor); it only takes damage from behind, and the hammer shoves and splinters the floor.",
+   "stats": {
+    "hp": 55,
+    "damage": 3
+   },
+   "status": "secret"
+  },
+  {
+   "id": "felpudo",
+   "name": "El Felpudo Vivo",
+   "type": "boss",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "The Living Doormat",
+   "description_es": "Te da la bienvenida. Con mucha, mucha insistencia.",
+   "description_en": "It welcomes you. Very, very insistently.",
+   "behavior_es": "Cuerpo transitable de 3x3 y 60 de vida: entrar cuesta +1 PA y acabar el turno encima duele; el centro recibe el daño entero y los bordes la mitad; sacude a los intrusos y los pliega.",
+   "behavior_en": "A walkable 3x3 body with 60 health: entering costs +1 AP and ending your turn on it hurts; the centre takes full damage and the edges half; it shakes intruders off and folds over them.",
+   "stats": {
+    "hp": 60
+   },
+   "status": "secret"
+  },
+  {
+   "id": "paraguas",
+   "name": "El Paraguas de las Varillas",
+   "type": "boss",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "The Ribs Umbrella",
+   "description_es": "Se abre cuando no llueve. Se cierra cuando deberías huir.",
+   "description_en": "It opens when it isn't raining. It closes when you should run.",
+   "behavior_es": "Alterna cada turno entre abierto (invulnerable, avanza) y cerrado (vulnerable, sus varillas atacan); 50 de vida.",
+   "behavior_en": "Alternates every turn between open (invulnerable, advances) and closed (vulnerable, its ribs attack); 50 health.",
+   "stats": {
+    "hp": 50
+   },
+   "status": "secret"
+  },
+  {
+   "id": "oso_muneca",
+   "name": "El Oso y Muñeca Recosidos",
+   "type": "boss",
+   "zone": 3,
+   "floors": [
+    "entrance_1"
+   ],
+   "sprite": null,
+   "name_en": "The Sewn Bear and Doll",
+   "description_es": "Dos juguetes cosidos por la misma mano y por el mismo olvido.",
+   "description_en": "Two toys stitched by the same hand and the same neglect.",
+   "behavior_es": "Figura 2x2 de 60 de vida que alterna lados: turnos impares el oso abraza (3 de daño y atrapa) o embiste; turnos pares la muñeca «cose» a la pieza más cercana.",
+   "behavior_en": "A 2x2 figure with 60 health that alternates sides: on odd turns the bear hugs (3 damage and traps) or lumbers forward; on even turns the doll 'stitches' the nearest piece.",
+   "stats": {
+    "hp": 60,
+    "damage": 3
+   },
+   "status": "secret"
+  },
+  {
+   "id": "caballito_balancon",
+   "name": "El Caballito de Balancín Desbocado",
+   "type": "boss",
+   "zone": 3,
+   "floors": [
+    "entrance_1"
+   ],
+   "sprite": null,
+   "name_en": "The Runaway Rocking Horse",
+   "description_es": "Se mece solo desde que se fue el niño. Va ganando velocidad.",
+   "description_en": "It has rocked by itself since the child left. It keeps picking up speed.",
+   "behavior_es": "Marco en H de 65 de vida: solo recibe daño desde su hueco central; ciclo de telegrafía, galope, coz y giro, y comprime a quien se quede dentro.",
+   "behavior_en": "An H-shaped frame with 65 health: it only takes damage from inside its central gap; cycles through telegraph, gallop, kick and turn, and squeezes anyone left inside.",
+   "stats": {
+    "hp": 65,
+    "damage": 4
+   },
+   "status": "secret"
+  },
+  {
+   "id": "chihuahua",
+   "name": "El Chihuahua del Pasillo",
+   "type": "boss",
+   "zone": 3,
+   "floors": [
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "The Hallway Chihuahua",
+   "description_es": "Ladra con una dignidad impropia de su tamaño. Y su tamaño es todo el pasillo.",
+   "description_en": "It barks with a dignity unbecoming of its size. And its size is the whole hallway.",
+   "behavior_es": "No tiene vida ni casillas: no se le puede matar; hay que sobrevivir hasta la fase 3 y escapar por una de las cuatro rutas de la fila 0.",
+   "behavior_en": "It has no health and no squares: it cannot be killed; you must survive until phase 3 and escape through one of the four routes on row 0.",
+   "stats": {},
+   "status": "secret"
+  },
+  {
+   "id": "cascanueces",
+   "name": "El Cascanueces",
+   "type": "boss",
+   "zone": 4,
+   "floors": [
+    "rooms_1"
+   ],
+   "sprite": null,
+   "name_en": "The Nutcracker",
+   "description_es": "Parte lo que le pongan delante. Hoy, por desgracia, te toca a ti.",
+   "description_en": "It cracks whatever is put in front of it. Today, sadly, that means you.",
+   "behavior_es": "Cuerpo 2x3 de 80 de vida: solo recibe daño desde las 2 casillas frente a sus mandíbulas; ciclo de marcha, telegrafía y chasquido (5 de daño y atrapa).",
+   "behavior_en": "A 2x3 body with 80 health: it only takes damage from the 2 squares in front of its jaws; cycles through march, telegraph and snap (5 damage and a trap).",
+   "stats": {
+    "hp": 80,
+    "damage": 5
+   },
+   "status": "secret"
+  },
+  {
+   "id": "vitrina",
+   "name": "La Vitrina de Juguetes",
+   "type": "boss",
+   "zone": 4,
+   "floors": [
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "The Toy Cabinet",
+   "description_es": "Guarda lo que los niños quisieron y los adultos olvidaron. Con rencor, naturalmente.",
+   "description_en": "It keeps what the children wanted and the adults forgot. With a grudge, naturally.",
+   "behavior_es": "No tiene vida y no se ataca: hay que sobrevivir 6 oleadas de enemigos del Salón, y entre ellas rompe casillas convirtiéndolas en basura.",
+   "behavior_en": "Has no health and cannot be attacked: you must survive 6 waves of Salon enemies, and between waves it shatters squares into trash.",
+   "stats": {},
+   "status": "secret"
+  },
+  {
+   "id": "rey_usurpador",
+   "name": "El Rey Usurpador",
+   "type": "boss",
+   "zone": 5,
+   "floors": [
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "The Usurper King",
+   "description_es": "Se sentó en un trono que no era suyo y le gustó. Es lo malo de los tronos.",
+   "description_en": "He sat on a throne that wasn't his and liked it. That's the trouble with thrones.",
+   "behavior_es": "Rey de 100 de vida en tres fases: invoca piezas oscuras y se protege con ellas, luego absorbe sus patrones para atacar, y al final se mueve como una dama.",
+   "behavior_en": "A 100-health king in three phases: summons dark pieces and shields himself with them, then absorbs their patterns to attack, and finally moves like a queen.",
+   "stats": {
+    "hp": 100
+   },
+   "status": "secret"
+  },
+  {
+   "id": "dama_suprema",
+   "name": "La Dama Suprema",
+   "type": "boss",
+   "zone": 5,
+   "floors": [
+    "depths_checkers"
+   ],
+   "sprite": null,
+   "name_en": "The Supreme Lady",
+   "description_es": "???",
+   "description_en": "???",
+   "behavior_es": "???",
+   "behavior_en": "???",
+   "stats": {},
+   "status": "secret"
+  },
+  {
+   "id": "deidad_abstracta",
+   "name": "La Deidad Abstracta",
+   "type": "boss",
+   "zone": 5,
+   "floors": [
+    "depths_go"
+   ],
+   "sprite": null,
+   "name_en": "The Abstract Deity",
+   "description_es": "???",
+   "description_en": "???",
+   "behavior_es": "???",
+   "behavior_en": "???",
+   "stats": {},
+   "status": "secret"
+  },
+  {
+   "id": "dios_dado",
+   "name": "El Dios Dado",
+   "type": "boss",
+   "zone": 5,
+   "floors": [
+    "depths_parcheesi"
+   ],
+   "sprite": null,
+   "name_en": "The Die God",
+   "description_es": "???",
+   "description_en": "???",
+   "behavior_es": "???",
+   "behavior_en": "???",
+   "stats": {},
+   "status": "secret"
+  },
+  {
+   "id": "hilo",
+   "name": "Hilo",
+   "type": "terrain",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": null,
+   "name_en": "Thread",
+   "description_es": "Una línea tensa que alguien trazó con mucha intención.",
+   "description_en": "A taut line somebody drew with great intent.",
+   "behavior_es": "Bloquea el paso y el deslizamiento de todas las piezas salvo el Carrete que lo deja; el rastro dura 4 casillas.",
+   "behavior_en": "Blocks movement and sliding for every piece except the Spool that leaves it; the trail is 4 squares long.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "herrumbre",
+   "name": "Herrumbre",
+   "type": "terrain",
+   "zone": 1,
+   "floors": [
+    "garden_1",
+    "garden_2"
+   ],
+   "sprite": null,
+   "name_en": "Rust",
+   "description_es": "Óxido con memoria: se acuerda de quién lo pisó.",
+   "description_en": "Rust with a memory: it remembers who stepped on it.",
+   "behavior_es": "La pieza que entra o empieza el turno encima pierde todos sus PA; el Sapo de Hierro la deja 3 turnos.",
+   "behavior_en": "A piece that enters it, or starts its turn on it, loses all its AP; the Iron Toad leaves it for 3 turns.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "baba",
+   "name": "Baba",
+   "type": "terrain",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Slime",
+   "description_es": "Brillante, tibia y de procedencia dudosa.",
+   "description_en": "Shiny, warm and of dubious origin.",
+   "behavior_es": "Quien entra desliza en línea recta hasta salir de la baba, y recibe 1 de daño si choca con otra pieza; dura 4 turnos.",
+   "behavior_en": "Whoever enters slides in a straight line until leaving the slime, taking 1 damage if they bump into another piece; lasts 4 turns.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "basura",
+   "name": "Basura",
+   "type": "terrain",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2",
+    "rooms_2"
+   ],
+   "sprite": null,
+   "name_en": "Litter",
+   "description_es": "Lo que queda cuando alguien ya no quiere acordarse.",
+   "description_en": "What is left when somebody no longer wants to remember.",
+   "behavior_es": "Casilla infranqueable: bloquea movimiento y deslizamiento, y tampoco la cruzan los enemigos voladores.",
+   "behavior_en": "An impassable square: blocks movement and sliding, and even flying enemies cannot cross it.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "telarana",
+   "name": "Telaraña",
+   "type": "terrain",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Cobweb",
+   "description_es": "Fina como una promesa y con el mismo final.",
+   "description_en": "Fine as a promise and with the same ending.",
+   "behavior_es": "Entrar o salir de una casilla de telaraña cuesta +1 PA.",
+   "behavior_en": "Entering or leaving a web square costs +1 AP.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "astillado",
+   "name": "Astillado",
+   "type": "terrain",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Splintered Wood",
+   "description_es": "Madera que ha visto cosas y las ha clavado en el suelo.",
+   "description_en": "Wood that has seen things and nailed them into the floor.",
+   "behavior_es": "Entrar en una casilla astillada cuesta +1 PA; la Aldaba de León la deja entre 3 y 5 turnos.",
+   "behavior_en": "Entering a splintered square costs +1 AP; the Lion Knocker leaves it for 3 to 5 turns.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "fibra_levantada",
+   "name": "Fibra levantada",
+   "type": "terrain",
+   "zone": 2,
+   "floors": [
+    "facade_1",
+    "facade_2"
+   ],
+   "sprite": null,
+   "name_en": "Raised Fibre",
+   "description_es": "Las fibras del felpudo, tiesas como el que no quiere visitas.",
+   "description_en": "The doormat's fibres, bristling like someone who doesn't want visitors.",
+   "behavior_es": "Bloquea el paso como un muro; el Felpudo Vivo convierte así las esquinas de su cuerpo en su segunda fase.",
+   "behavior_en": "Blocks the way like a wall; the Living Doormat turns the corners of its body into it in its second phase.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "quemado",
+   "name": "Quemado",
+   "type": "terrain",
+   "zone": 3,
+   "floors": [
+    "entrance_1",
+    "entrance_2",
+    "rooms_1",
+    "depths_chess"
+   ],
+   "sprite": null,
+   "name_en": "Scorched Floor",
+   "description_es": "Todavía huele a algo que fue importante.",
+   "description_en": "It still smells of something that used to matter.",
+   "behavior_es": "Entrar en una casilla quemada cuesta +1 PA; dura 2 turnos tras una explosión o un candelabro.",
+   "behavior_en": "Entering a scorched square costs +1 AP; lasts 2 turns after an explosion or a candelabrum.",
+   "stats": {},
+   "status": "published"
+  },
+  {
+   "id": "sacudido",
+   "name": "Suelo sacudido",
+   "type": "terrain",
+   "zone": 3,
+   "floors": [
+    "entrance_2"
+   ],
+   "sprite": null,
+   "name_en": "Shaken Floor",
+   "description_es": "El suelo se acuerda de golpe de que no estaba quieto.",
+   "description_en": "The floor suddenly remembers it was never still.",
+   "behavior_es": "Entrar en una casilla sacudida cuesta +2 PA; dura 2 turnos y lo provoca el Chihuahua del Pasillo.",
+   "behavior_en": "Entering a shaken square costs +2 AP; lasts 2 turns and is caused by the Hallway Chihuahua.",
+   "stats": {},
+   "status": "published"
+  }
+ ]
+}

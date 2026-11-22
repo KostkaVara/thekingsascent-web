@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-root="../" class="pg-devlog-003">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A bot for balance, not for fun | The King&#x27;s Ascent</title>
+<meta name="description" content="A simulator plays thousands of runs headless. It finds what is broken. It can&#x27;t tell you what is fun.">
+<meta name="theme-color" content="#120d0a">
+
+<link rel="canonical" href="https://thekingsascent.com/devlog/003.html">
+<link rel="alternate" hreflang="en" href="https://thekingsascent.com/devlog/003.html">
+<link rel="alternate" hreflang="es" href="https://thekingsascent.com/es/devlog/003.html">
+<link rel="alternate" hreflang="x-default" href="https://thekingsascent.com/devlog/003.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The King's Ascent">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="A bot for balance, not for fun | The King&#x27;s Ascent">
+<meta property="og:description" content="A simulator plays thousands of runs headless. It finds what is broken. It can&#x27;t tell you what is fun.">
+<meta property="og:url" content="https://thekingsascent.com/devlog/003.html">
+<meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pieces.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lang-hint" id="lang-hint" lang="es" hidden><span>¿Prefieres leer en español?</span> <a href="../es/devlog/003.html" hreflang="es" data-lang-switch>Ver en español</a><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+<header class="site"><div class="wrap wide">
+<a class="brand" href="../index.html"><img src="../assets/logo.png" alt="" width="32" height="32">The King's Ascent</a>
+<nav aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../bestiario.html">Bestiary</a></li><li><a href="../roadmap.html">Roadmap</a></li><li><a href="../devlog.html" aria-current="page">Devlog</a></li><li><a href="../como-lo-construi.html">How it's built</a></li></ul></nav>
+<div class="langsw" role="group" aria-label="Language"><a href="../devlog/003.html" lang="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="../es/devlog/003.html" lang="es" hreflang="es" data-lang-switch>ES</a></div>
+</div></header>
+<main id="main">
+<div class="banner" aria-hidden="true" style="--bx:400;--by:20;--bw:240;--bh:110"><span class="bn-lamp"></span></div>
+<div class="wrap">
+<article class="prose papel hoja"><p class="muted nota-linea"><a href="../devlog.html">&larr; Devlog</a> &middot; <time datetime="2026-12-18">2026-12-18</time></p><h1>A bot for balance, not for fun</h1>
+<h2>What it is</h2>
+<p>A simulator that plays whole runs with the same logic as the game: same rules, same rewards, same turn manager, no window. About 0.02 seconds per run, so 1,500 runs per policy in about 5 seconds.</p>
+<h2>What it found</h2>
+<p>1. <strong>Maps with no exit.</strong> In roughly 4.4 to 5.8% of maps the only path to the boss went through a room that needs a key you might not have. Fixed with a deterministic retry and tests on every floor with 250 seeds. 2. <strong>A boss "impossible" to beat.</strong> The simple bot won 0 of 381 fights against the Garden Gnome. 3. <strong>A real crash.</strong> An enemy leaving the board left its position empty. 3 of 100 games on one floor. Fixed, with a test.</p>
+<h2>The lesson about bots</h2>
+<p>The simple bot was the problem, not the Garden Gnome. I built a planning bot that tries the best actions and simulates the next 6 rounds. It won about 9.3 rooms per run, against 3.35. Against the Garden Gnome it won 48%. The Rosebush fell 91% of the time and the Iron Toad 92%. Samples are small. I trust the shape, not the decimals.</p>
+<h2>What it can't do</h2>
+<p>It can't tell you whether something is <em>fun</em>. It can flag suspects: most basic enemies die without acting more than 80% of the time against good play. Whether that is "cannon fodder by design" or "boring" is a human call. That's what the beta is for.</p>
+<h2>Unlocked</h2>
+<p><strong>Twine Bobbin.</strong> Doesn't attack. Leaves an impassable twine trail up to 4 squares long. The numbers say it costs you about 3.3 legal moves per round.</p>
+<h2>Next</h2>
+<p>Devlog 004: three bosses in the Garden.</p></article>
+</div>
+<section class="archivo lazybg reveal" aria-labelledby="nl-foot">
+<div class="papel hoja">
+<p class="eyebrow">Letters from the Archive</p>
+<h2 id="nl-foot">Get the Archive, every two weeks</h2>
+<p>Early access to the beta, a vote on the next boss, and one enemy file at a time.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-foot">Letters from the Archive, every two weeks</label>
+<div class="tag"><input id="email-foot" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Join the newsletter Letters from the Archive"><span>Join</span></button></div>
+<p class="small">Double opt-in. No spam. <a href="../privacy.html">Privacy note</a>.</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap wide">
+<span class="mini-sello" aria-hidden="true"></span>
+<p>&copy; 2026 Stork Entertainment. <a href="../privacy.html">Privacy</a> &middot; <a href="../unsubscribe.html">Unsubscribe / Delete my data</a> &middot; No cookies, no third-party scripts.</p>
+</div></footer>
+<script src="../fx.js" defer></script>
+<script src="../lang.js" defer></script>
+</body>
+</html>

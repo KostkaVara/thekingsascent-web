@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-root="" class="pg-bestiario">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestiary | The King&#x27;s Ascent</title>
+<meta name="description" content="The Archive&#x27;s bestiary: every enemy, boss and terrain of the house, in a book you can leaf through.">
+<meta name="theme-color" content="#120d0a">
+
+<link rel="canonical" href="https://thekingsascent.com/bestiario.html">
+<link rel="alternate" hreflang="en" href="https://thekingsascent.com/bestiario.html">
+<link rel="alternate" hreflang="es" href="https://thekingsascent.com/es/bestiario.html">
+<link rel="alternate" hreflang="x-default" href="https://thekingsascent.com/bestiario.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The King's Ascent">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="Bestiary | The King&#x27;s Ascent">
+<meta property="og:description" content="The Archive&#x27;s bestiary: every enemy, boss and terrain of the house, in a book you can leaf through.">
+<meta property="og:url" content="https://thekingsascent.com/bestiario.html">
+<meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pieces.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="lang-hint" id="lang-hint" lang="es" hidden><span>¿Prefieres leer en español?</span> <a href="es/bestiario.html" hreflang="es" data-lang-switch>Ver en español</a><button type="button" aria-label="Cerrar aviso">&times;</button></div>
+<header class="site"><div class="wrap wide">
+<a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32">The King's Ascent</a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="bestiario.html" aria-current="page">Bestiary</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="devlog.html">Devlog</a></li><li><a href="como-lo-construi.html">How it's built</a></li></ul></nav>
+<div class="langsw" role="group" aria-label="Language"><a href="bestiario.html" lang="en" hreflang="en" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="es/bestiario.html" lang="es" hreflang="es" data-lang-switch>ES</a></div>
+</div></header>
+<main id="main">
+<div class="banner" aria-hidden="true" style="--bx:150;--by:0;--bw:400;--bh:110"><span class="bn-lamp"></span></div>
+<div class="wrap wide">
+
+<link rel="stylesheet" href="bestiario.css">
+<svg class="bk-sr" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+<symbol id="ic-enemy" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.6"/><path d="M9.2 11h5.6l-.6 2.2c1.6 1.6 2.4 3.6 2.8 6H7c.4-2.4 1.2-4.4 2.8-6zM5.5 20.5h13V23h-13z"/></symbol>
+<symbol id="ic-elite" viewBox="0 0 24 24"><path d="M6.5 22v-2.2c0-3.6 1.4-6.2 4.2-8.4C9.8 10.8 8 11.4 6 13.2l-.8-2.6L10.4 4 11 2l2.4 2.2c3.6 1.4 6 4.6 6 9.2V22zM9 7.6a1 1 0 1 0 0 .01z"/></symbol>
+<symbol id="ic-boss" viewBox="0 0 24 24"><path d="M10.8 1.5h2.4v2h2v2.4h-2v2.2c3.4.8 5.4 3.4 5.4 7.2 0 1.2-.4 2.4-1 3.2l1.6 2.2v2.3H4.8v-2.3l1.6-2.2c-.6-.8-1-2-1-3.2 0-3.8 2-6.4 5.4-7.2V5.9h-2V3.5h2z"/></symbol>
+<symbol id="ic-terrain" viewBox="0 0 24 24"><path d="M5 2.5h3.4v2.6h2V2.5h3.2v2.6h2V2.5H19v6.2l-2.4 2v7l2.4 2.2V22H5v-2.1l2.4-2.2v-7L5 8.7z"/></symbol>
+<symbol id="ic-secret" viewBox="0 0 24 24"><path d="M12 2.2a5.5 5.5 0 0 0-5.5 5.5h2.6a2.9 2.9 0 1 1 4.9 2.1c-1.6 1.4-2.6 2.2-2.6 4.4v.8h2.6v-.5c0-1.4.8-2 2-3A5.4 5.4 0 0 0 12 2.2zM10.7 17.4h2.6V20h-2.6z"/></symbol>
+<symbol id="ic-hp" viewBox="0 0 24 24"><path d="M12 21.5S3 16 3 9.6A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 9 2.4C21 16 12 21.5 12 21.5z"/></symbol>
+<symbol id="ic-ap" viewBox="0 0 24 24"><path d="M13.6 1.5 4.5 13.6h6l-1.6 8.9L19.5 10h-6.3z"/></symbol>
+<symbol id="ic-damage" viewBox="0 0 24 24"><path d="m12 1.8 2.4 6.6 6.6-2.7-3 6.3 5 4.3-6.6.6-.8 6.9L12 17.9l-3.6 3.9-.8-6.9-6.6-.6 5-4.3-3-6.3 6.6 2.7z"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><path d="M10 2.5a7.5 7.5 0 1 0 4.2 13.7l5.6 5.6 2-2-5.6-5.6A7.5 7.5 0 0 0 10 2.5zm0 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M2.5 4.5c3.4-1.2 6.6-1 9.5 1.2 2.9-2.2 6.1-2.4 9.5-1.2v14.7c-3.4-1.2-6.6-1-9.5 1.2-2.9-2.2-6.1-2.4-9.5-1.2zM12 7.4v10.8z"/></symbol>
+<symbol id="ic-left" viewBox="0 0 24 24"><path d="M15.5 3 6.5 12l9 9 2.2-2.2L10.9 12l6.8-6.8z"/></symbol>
+<symbol id="ic-right" viewBox="0 0 24 24"><path d="m8.5 3 9 9-9 9-2.2-2.2 6.8-6.8-6.8-6.8z"/></symbol>
+</defs></svg>
+<h1 class="bk-sr">Bestiary</h1>
+<section class="bk" id="bk" aria-label="The Archive's bestiary, an open book">
+<nav class="bk-tabs" id="bk-tabs" aria-label="Zones"></nav>
+<button class="bk-ribbon" id="bk-ribbon" type="button" hidden><span class="bk-sr"></span></button>
+<div class="bk-cover">
+<i class="cn tl" aria-hidden="true"></i><i class="cn tr" aria-hidden="true"></i><i class="cn bl" aria-hidden="true"></i><i class="cn br" aria-hidden="true"></i>
+<div class="bk-pages" id="bk-pages" tabindex="-1"><div class="bk-pg left"><p class="bk-load">Opening the Archive&hellip;</p></div></div>
+<button class="bk-corner prev" id="bk-cprev" type="button" aria-label="Previous page"><span aria-hidden="true"></span></button>
+<button class="bk-corner next" id="bk-cnext" type="button" aria-label="Next page"><span aria-hidden="true"></span></button>
+</div>
+<div class="bk-bar">
+<button type="button" id="bk-prev"><svg class="ic" aria-hidden="true"><use href="#ic-left"/></svg><span>Previous page</span></button>
+<button type="button" id="bk-index"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg><span>Index</span></button>
+<span class="bk-status" id="bk-status"></span>
+<button type="button" id="bk-next"><span>Next page</span><svg class="ic" aria-hidden="true"><use href="#ic-right"/></svg></button>
+</div>
+<p class="bk-sr" id="bk-live" aria-live="polite" role="status"></p>
+</section>
+<script type="application/json" id="bk-ui">{"eyebrow": "The Archive", "title": "Bestiary", "lead": "Every creature of the house, filed by hand. Some pages are still sealed.", "searchLabel": "Search the book", "searchPh": "Ant, Rosebush...", "hint": "Turn the page with the arrow keys, by swiping, or from the corners. Tabs jump to a zone.", "count": "{n} entries, {s} still sealed", "results": "{n} found", "none": "Nothing in the book matches that.", "index": "Index", "zone": "Zone", "folio": "p. {n}", "pageOf": "Page {a} of {b}", "indexLive": "Index of the book.", "entryLive": "{name}. Page {a} of {b}.", "sealedLive": "Sealed entry. Page {a} of {b}.", "prev": "Previous page", "next": "Next page", "tab": "Zone {n}: {name}", "tabs": "Zones", "ribbon": "Back to where you left off: {name}", "behaviour": "Behaviour", "stats": "Stats", "floors": "Where it appears", "original": "Original name", "sketch": "Pencil sketch. The portrait is still being drawn.", "sealed": "Sealed entry. Its contents are unknown.", "portrait": "Portrait of {name}", "kinds": {"enemy": "Enemy", "elite": "Elite", "boss": "Boss", "terrain": "Terrain"}, "hp": "HP", "ap": "AP", "damage": "DMG", "hpL": "Hit points", "apL": "Action points", "damageL": "Damage", "fail": "Could not open the Archive.", "book": "The Archive's bestiary, an open book"}</script>
+<noscript><p>The Bestiary is a book that turns its pages with JavaScript. Enable it to read the Archive.</p></noscript>
+
+</div>
+<section class="archivo wide lazybg reveal" aria-labelledby="nl-foot">
+<div class="papel hoja">
+<p class="eyebrow">Letters from the Archive</p>
+<h2 id="nl-foot">Get the Archive, every two weeks</h2>
+<p>Early access to the beta, a vote on the next boss, and one enemy file at a time.</p>
+<form class="tag-form" action="https://thekingsascent.com/subscribe" method="post">
+<label class="sr" for="email-foot">Letters from the Archive, every two weeks</label>
+<div class="tag"><input id="email-foot" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="sello" type="submit" aria-label="Join the newsletter Letters from the Archive"><span>Join</span></button></div>
+<p class="small">Double opt-in. No spam. <a href="privacy.html">Privacy note</a>.</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap wide">
+<span class="mini-sello" aria-hidden="true"></span>
+<p>&copy; 2026 Stork Entertainment. <a href="privacy.html">Privacy</a> &middot; <a href="unsubscribe.html">Unsubscribe / Delete my data</a> &middot; No cookies, no third-party scripts.</p>
+</div></footer>
+<script src="fx.js" defer></script>
+<script src="lang.js" defer></script>
+<script src="bestiario.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{"generated":"2026-11-21","zones":[{"id":1,"name_es":"El Jardín","name_en":"The Garden","floors":["garden_1","garden_2"]},{"id":2,"name_es":"El Umbral","name_en":"The Threshold","floors":["facade_1","facade_2"]},{"id":5,"name_es":"Las Profundidades","name_en":"The Depths","floors":["depths_chess"]}],
+"entries":[
+{"id":"hormiga","name":"Hormiga","type":"enemy","zone":1,"floors":["garden_1"],"sprite":null,"description_es":"Obrera incansable.","description_en":"A tireless worker that never asks why.","behavior_es":"Avanza en línea recta.","behavior_en":"Marches straight ahead.","stats":{"hp":3,"ap":1,"damage":1},"status":"published"},
+{"id":"polilla","name":"Polilla","type":"enemy","zone":1,"floors":["garden_1"],"sprite":null,"description_es":"Ama la luz.","description_en":"Drawn to anything that glows.","behavior_es":"Vuela en diagonal.","behavior_en":"Flutters diagonally.","stats":{"hp":2,"ap":2,"damage":1},"status":"published"},
+{"id":"rosal","name":"Rosal","type":"boss","zone":1,"floors":["garden_2"],"sprite":null,"description_es":"Un rosal que recuerda.","description_en":"A rose bush that remembers.","behavior_es":"Espinas telegrafiadas.","behavior_en":"Telegraphed thorns.","stats":{"hp":20,"ap":2,"damage":2},"status":"published"},
+{"id":"rey_usurpador","name":"Rey Usurpador","type":"boss","zone":5,"floors":["depths_chess"],"sprite":null,"description_es":"","description_en":"","behavior_es":"","behavior_en":"","stats":{},"status":"secret"}
+]}
