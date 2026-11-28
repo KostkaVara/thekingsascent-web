@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cómo lo construí | The King&#x27;s Ascent</title>
-<meta name="description" content="1.271 tests, flujo de trabajo con Claude Code, un simulador de bots y decisiones de equilibrio.">
+<meta name="description" content="Las ideas detrás del juego: un escuadrón, objetos en lugar de niveles, pixel art dibujado a mano y cómo probamos que sea justo.">
 <meta name="theme-color" content="#120d0a">
 
 <link rel="canonical" href="https://thekingsascent.com/es/como-lo-construi.html">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Cómo lo construí | The King&#x27;s Ascent">
-<meta property="og:description" content="1.271 tests, flujo de trabajo con Claude Code, un simulador de bots y decisiones de equilibrio.">
+<meta property="og:description" content="Las ideas detrás del juego: un escuadrón, objetos en lugar de niveles, pixel art dibujado a mano y cómo probamos que sea justo.">
 <meta property="og:url" content="https://thekingsascent.com/es/como-lo-construi.html">
 <meta property="og:image" content="https://thekingsascent.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,29 +40,17 @@
 <div class="wrap">
 <article class="prose papel hoja">
 <h1>Cómo lo construí</h1>
-<p class="lead">Un proyecto en solitario, hecho con Claude Code como equipo de ayudantes y medido con tests y bots en lugar de fe.</p>
-<h2>1.271 tests</h2>
-<p>Todo el motor de reglas está cubierto por <strong>1.271 tests automáticos</strong> que tardan unos 40 segundos. Los objetos nunca tocan el código de combate: solo se suscriben a un bus de eventos, así que un objeto nuevo es un archivo nuevo y un test nuevo. El azar de cada sala usa semilla, de modo que cualquier partida se puede repetir exactamente.</p>
-<h2>Trabajar con Claude Code</h2>
-<ul>
-<li><code>main</code> solo contiene lo validado. Todo lo nuevo vive en una rama, con los tests en verde, y se fusiona tras mi aprobación explícita.</li>
-<li>Los agentes escriben código, tests y documentación. <strong>No pueden aprobar arte</strong>: el pixel art va en dos fases (maestro estático y luego una animación cada vez) y yo doy el visto bueno a cada paso.</li>
-<li>Los modelos baratos hacen las búsquedas mecánicas y las ediciones rutinarias; el caro, la arquitectura y la depuración difícil.</li>
-</ul>
-<h2>El simulador de bots</h2>
-<p>Un simulador sin ventana juega partidas completas con la misma lógica que el juego (unos 0,02 s por partida). No dice si el juego es divertido, pero es muy bueno encontrando lo que está roto. Lo que halló en la primera pasada (1.500 partidas por política):</p>
-<div class="tablewrap"><table>
-<thead><tr><th>Hallazgo</th><th>Resultado</th></tr></thead>
-<tbody>
-<tr><td>Mapas sin camino al jefe sin llave</td><td>4,4 a 5,8 % de los mapas; corregido, con tests en todos los pisos y 250 semillas</td></tr>
-<tr><td>Diferencia de nivel, voraz frente a aleatorio</td><td>7 veces más salas ganadas</td></tr>
-<tr><td>Desgaste</td><td>5,7 PV perdidos por combate ganado; los bots llegan al primer jefe con 9 a 13 de 33 PV</td></tr>
-<tr><td>Combates que no terminan</td><td>84 de 1.500 partidas llegaron al tope de 80 turnos</td></tr>
-<tr><td>Misma semilla, otra partida</td><td>9 módulos usaban azar global; corregido y vigilado por un test</td></tr>
-</tbody></table></div>
-<h2>Decisiones de equilibrio</h2>
-<p>El jefe Gnomo ganó 0 de 381 combates contra los bots simples, así que parecía mal ajustado. Un planificador por simulaciones (prueba jugadas por adelantado antes de elegir) ganó el <strong>48 %</strong>, frente al 91 % del Rosal y el 92 % del Sapo. Veredicto: el Gnomo se puede vencer colocándose bien, y la cifra antigua era sobre todo el límite del bot. Ese mismo planificador ganó 9,3 salas por partida de media frente a 3,35 del bot voraz, y destapó un fallo real del juego que ahora tiene su test.</p>
-<p class="muted">Fuente: el informe de simulación del propio proyecto, 12 de noviembre de 2026. El simulador mide regresiones y valores atípicos; los porcentajes de victoria absolutos aún necesitan jugadores humanos.</p>
+<p class="lead">Las ideas detrás de El Ascenso del Rey y cómo el juego va tomando forma, decisión a decisión.</p>
+<h2>Un rey, un escuadrón y una casa enorme</h2>
+<p>Juegas con un pequeño rey de ajedrez que tiene que subir por una casa vista desde el punto de vista de un juguete: el jardín, el porche, el pasillo, el comedor y, al final, la mesa donde quedó una partida sin terminar. No mueves una pieza contra dieciséis. Diriges un escuadrón, y cada combate es un pequeño puzle en un tablero que cambia de tamaño y de ambiente de un piso a otro.</p>
+<h2>El poder viene de lo que llevas</h2>
+<p>No hay experiencia ni niveles. Un peón es un peón en el primer piso y en el último. Lo que cambia es lo que le cuelgas: una reliquia que hace que la torre pegue más fuerte, un tinte que deja al alfil pasar entre sus aliados, un amuleto que convierte el primer golpe de cada sala en una muerte. Cada objeto es una pequeña regla que tuerce el juego, y la gracia está en encontrar dos que funcionen juntos.</p>
+<h2>Enemigos con personalidad</h2>
+<p>Hormigas, polillas, grapadoras, soldaditos de plomo, un trenecito de cuerda. Cada enemigo se mueve y amenaza a su manera, así que conoces la casa conociendo a sus habitantes. Los jefes van más lejos: el Chihuahua del Pasillo te persigue en tres fases, y la ruta que sigues después la decide hacia dónde corres, no un menú.</p>
+<h2>Dibujado a mano, píxel a píxel</h2>
+<p>El arte sigue una sola regla: primero un maestro quieto de cada pieza, que yo apruebo, y solo después sus animaciones, de una en una. Nada se estira ni se gira para fingir movimiento. Si la cabeza de un caballo no convence en un paso, se redibuja hasta que parezca un caballo.</p>
+<h2>Probar la diversión sin cien probadores</h2>
+<p>Para saber si un combate es justo antes de que lo juegue una persona, jugadores simulados juegan miles de partidas. No pueden decirnos si el juego es divertido, pero son muy buenos encontrando lo que está roto. Hallaron mapas donde no se podía llegar al jefe sin una llave y combates que no terminaban nunca. También mostraron que un jefe que creíamos demasiado duro, el Gnomo del Jardín, se podía vencer colocándose bien: solo se lo parecía a un bot que no planifica. La última palabra la tienen los jugadores de verdad, y para eso es la beta.</p>
 </article>
 </div>
 <section class="archivo lazybg reveal" aria-labelledby="nl-foot">
